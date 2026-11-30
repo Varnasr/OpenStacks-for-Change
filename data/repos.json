@@ -1,11 +1,11 @@
 {
- "fetched": "2026-11-23",
+ "fetched": "2026-11-30",
  "repos": {
   "Varnasr/BiharParichay-Project": {
    "archived": false,
    "language": "HTML",
-   "open_issues": 2,
-   "pushed_at": "2026-11-02",
+   "open_issues": 0,
+   "pushed_at": "2026-11-26",
    "stars": 1
   },
   "Varnasr/CandidateDossier": {
@@ -26,7 +26,7 @@
    "archived": false,
    "language": "HTML",
    "open_issues": 2,
-   "pushed_at": "2026-11-21",
+   "pushed_at": "2026-11-30",
    "stars": 0
   },
   "Varnasr/FieldStack": {
@@ -47,8 +47,8 @@
    "archived": false,
    "language": "HTML",
    "open_issues": 1,
-   "pushed_at": "2026-11-23",
-   "stars": 2
+   "pushed_at": "2026-11-30",
+   "stars": 1
   },
   "Varnasr/InsightStack": {
    "archived": false,
@@ -60,8 +60,8 @@
   "Varnasr/PolicyDhara": {
    "archived": false,
    "language": "Astro",
-   "open_issues": 11,
-   "pushed_at": "2026-11-23",
+   "open_issues": 10,
+   "pushed_at": "2026-11-30",
    "stars": 1
   },
   "Varnasr/SignalStack": {
@@ -81,8 +81,8 @@
   "Varnasr/dev-case-studies": {
    "archived": false,
    "language": "JavaScript",
-   "open_issues": 2,
-   "pushed_at": "2026-11-21",
+   "open_issues": 0,
+   "pushed_at": "2026-11-26",
    "stars": 2
   },
   "Varnasr/devdata-practice": {
@@ -95,15 +95,15 @@
   "Varnasr/deveconomics-toolkit": {
    "archived": false,
    "language": "R",
-   "open_issues": 2,
-   "pushed_at": "2026-11-02",
+   "open_issues": 0,
+   "pushed_at": "2026-11-26",
    "stars": 1
   },
   "Varnasr/development-discourses": {
    "archived": false,
    "language": "HTML",
-   "open_issues": 2,
-   "pushed_at": "2026-11-21",
+   "open_issues": 0,
+   "pushed_at": "2026-11-26",
    "stars": 1
   },
   "Varnasr/how-india-lives": {
@@ -139,7 +139,7 @@
    "language": "HTML",
    "open_issues": 0,
    "pushed_at": "2026-11-08",
-   "stars": 2
+   "stars": 1
   },
   "Varnasr/the-measurement-trap": {
    "archived": false,
@@ -151,16 +151,16 @@
   "Varnasr/theverylastsuperhero": {
    "archived": false,
    "language": "Astro",
-   "open_issues": 3,
-   "pushed_at": "2026-11-14",
+   "open_issues": 0,
+   "pushed_at": "2026-11-26",
    "stars": 1
   },
   "Varnasr/whogavetheorder": {
    "archived": false,
    "language": "JavaScript",
    "open_issues": 2,
-   "pushed_at": "2026-11-23",
-   "stars": 2
+   "pushed_at": "2026-11-30",
+   "stars": 1
   }
  }
 }
