@@ -1,40 +1,110 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Support My Work</title>
+  <title>Support This Work — OpenStacks for Change</title>
+  <link rel="icon" type="image/x-icon" href="favicon_openstacks.ico">
+  <link rel="icon" type="image/png" href="favicon_openstacks.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Support open-source development research tools directly via UPI.">
   <style>
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f7f8fa;
+      --text: #1a1a2e;
+      --text-secondary: #4a4a68;
+      --text-muted: #6b7280;
+      --accent: #0969da;
+      --border: #e5e7eb;
+      --radius: 10px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121212;
+        --bg-alt: #1a1b1e;
+        --text: #e7e7ea;
+        --text-secondary: #b4b6c0;
+        --text-muted: #8a8d98;
+        --accent: #58a6ff;
+        --border: #2e2f33;
+      }
+      .qr-frame { background: #ffffff; }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: Arial, sans-serif;
-      max-width: 600px;
-      margin: 40px auto;
-      padding: 20px;
-      text-align: center;
-      background-color: #f9f9f9;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
     }
-    h1 {
-      color: #333;
+    .wrap { max-width: 560px; margin: 0 auto; padding: 3.5rem 1.5rem 4rem; text-align: center; }
+    .back {
+      display: inline-block;
+      margin-bottom: 2.5rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
     }
-    .upi {
-      font-size: 20px;
-      font-weight: bold;
-      margin: 10px 0;
+    .back:hover { color: var(--text); }
+    h1 { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+    p { color: var(--text-secondary); font-size: 0.98rem; margin-bottom: 1rem; }
+    .upi-box {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 2rem 0;
     }
-    img {
-      margin-top: 20px;
-      max-width: 100%;
-      height: auto;
+    .upi-id {
+      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.02em;
     }
+    .upi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    /* The QR must stay on white to scan reliably in dark mode. */
+    .qr-frame {
+      display: inline-block;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-top: 0.5rem;
+    }
+    .qr-frame img { display: block; max-width: 240px; width: 100%; height: auto; }
+    .fine {
+      margin-top: 2.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .fine a { color: var(--accent); text-decoration: none; }
+    .fine a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <h1>Support My Work</h1>
-  <p>If you'd like to contribute directly, you can use the UPI ID below:</p>
-  <p class="upi">varna@icici</p>
-  <p>Or scan the QR code:</p>
-  <img src="upi_qr_varna_icici.png" alt="UPI QR Code">
-  <p>Thank you for your support!</p>
+  <div class="wrap">
+    <a class="back" href="index.html">&larr; openstacks.dev</a>
+    <h1>Support This Work</h1>
+    <p>Everything indexed on this site is free, open-source, and built without institutional funding. If any of it is useful to you, you can support it directly.</p>
+    <div class="upi-box">
+      <div class="upi-label">UPI ID</div>
+      <div class="upi-id">varna@icici</div>
+    </div>
+    <p>Or scan the QR code with any UPI app:</p>
+    <div class="qr-frame">
+      <img src="upi_qr_varna_icici.png" alt="UPI QR code for varna@icici">
+    </div>
+    <p class="fine">UPI works from Indian bank accounts. If you are outside India, a note saying what you found useful is support too &mdash; <a href="https://github.com/Varnasr">GitHub</a>.</p>
+  </div>
 </body>
 </html>

@@ -6,6 +6,22 @@
 > history below is retained as a record up to August 2026; the commit log is the
 > authoritative history from here on.
 
+## 2026-12 — Winter maintenance pass
+
+- Updated the renamed repository: H-VSAINC is now
+  [Hyderabad Electoral Analysis](https://github.com/Varnasr/Hyderabad-Electoral-Analysis),
+  with a description reflecting what the project became (ward-level census,
+  slum, and night-lights data behind the electoral record).
+- Added automatic dark mode to the landing and support pages
+  (`prefers-color-scheme`; no JavaScript, no toggle to maintain).
+- Cropped the stale tagline off the banner — it still described the site as
+  "a modular knowledge toolchain," the ecosystem framing retired in August.
+- Restyled `support.html` to match the site; the QR code stays on white so it
+  scans in dark mode.
+- Ran the link check: all four live sites resolve; `on-web.link/varna` (the
+  "Web" identity link) did not resolve from the build environment and needs a
+  manual look.
+
 ## 2026-08 — Repositioned as an index
 
 - Rewrote the README and landing page as an index of all open-source work,

@@ -5,12 +5,12 @@ abstract: >-
   An index of open-source work on development research, data, and policy,
   including a set of stable research toolkits for monitoring, evaluation,
   and applied fieldwork in India and South Asia.
-version: 2026.1.0
+version: 2026.2.0
 authors:
   - family-names: Sri Raman
     given-names: Varna
     # orcid: https://orcid.org/XXXX-XXXX-XXXX-XXXX
-date-released: 2026-08-28
+date-released: 2026-12-01
 repository-code: https://github.com/Varnasr/OpenStacks-for-Change
 url: https://openstacks.dev
 license: MIT

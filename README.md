@@ -44,7 +44,7 @@ If you are looking for the polished, reader-facing version of this work, start w
 | **[PolicyDhara](https://github.com/Varnasr/PolicyDhara)** | Auto-updating tracker of Indian government policy across development sectors. A complement to Impact Mojo. |
 | **[How India Lives](https://github.com/Varnasr/how-india-lives)** | 205 state-level choropleth maps and 10 visual stories on India's diversity across demography, health, gender, economy, education, and environment. |
 | **[Some Perspective](https://github.com/Varnasr/someperspective)** | Unfunded empirical study of India's political economy, 2004–2026. Three constructed indices, full dataset, replication code, and a working paper. |
-| **[H-VSAINC](https://github.com/Varnasr/H-VSAINC)** | Hyderabad voting patterns and public infrastructure, 1999–2023, across five assembly seats. |
+| **[Hyderabad Electoral Analysis](https://github.com/Varnasr/Hyderabad-Electoral-Analysis)** | Held for a generation, poor for a generation — AIMIM's five old-city seats, 1999–2023, against ward-level census, slum, and night-lights data, with a formal causal test. Live at [varnasr.github.io/Hyderabad-Electoral-Analysis](https://varnasr.github.io/Hyderabad-Electoral-Analysis/). Formerly H-VSAINC. |
 | **[Bihar Parichay](https://github.com/Varnasr/BiharParichay-Project)** | Interactive bilingual resource on Bihar — society, economy, caste, migration, climate, culture. Single offline-capable HTML file. |
 
 ### Teaching and practice
