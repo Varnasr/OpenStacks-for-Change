@@ -6,6 +6,18 @@
 > history below is retained as a record up to August 2026; the commit log is the
 > authoritative history from here on.
 
+## 2026-12 — Winter review
+
+- Ran the December review from MAINTENANCE.md: all four live sites resolve
+  (openstacks.dev, impactmojo.in, janvayu.in, whatcounts.in), as do the
+  Research Rundown Substack and the InsightStack Zenodo DOI. Review date
+  updated; CITATION.cff bumped to 2026.2.0.
+- Cropped the retired tagline off `banner/openstacks_banner.png`. The page no
+  longer displays the banner, but it is still the social-preview image
+  (`og:image`), so shared links were still captioned "a modular knowledge
+  toolchain for building public interest infrastructures" — the ecosystem
+  framing retired in August.
+
 ## 2026-08 — Repositioned as an index
 
 - Rewrote the README and landing page as an index of all open-source work,

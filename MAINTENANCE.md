@@ -62,4 +62,4 @@ Nothing on this list needs doing between those two sittings. That is the point.
 
 ---
 
-*Last reviewed: August 2026.*
+*Last reviewed: December 2026.*
