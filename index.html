@@ -2,913 +2,428 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>OpenStacks for Change — Open Tools for Development Research</title>
+  <title>OpenStacks for Change · Open tools for development research</title>
   <link rel="icon" type="image/x-icon" href="favicon_openstacks.ico">
   <link rel="icon" type="image/png" href="favicon_openstacks.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="description" content="An index of open-source work on development research, data, and policy by Dr. Varna Sri Raman. Built in India, shared for impact.">
+  <meta name="description" content="An index of open-source repositories on development research, data and policy in India and South Asia, by Dr. Varna Sri Raman. Data explorers, teaching material, research toolkits and utilities, each with a status label.">
   <meta property="og:title" content="OpenStacks for Change">
-  <meta property="og:description" content="An index of open-source work on development research, data, and policy across health, education, gender, and climate.">
+  <meta property="og:description" content="An index of open-source work on development research, data and policy across health, education, gender and climate.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://openstacks.dev">
+  <link rel="canonical" href="https://openstacks.dev/">
+  <meta property="og:url" content="https://openstacks.dev/">
   <meta property="og:image" content="https://openstacks.dev/banner/openstacks_banner.png">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #ffffff;
-      --bg-alt: #f7f8fa;
-      --text: #1a1a2e;
-      --text-secondary: #4a4a68;
-      --text-muted: #6b7280;
-      --accent: #0969da;
-      --accent-hover: #0550ae;
-      --accent-light: #dbeafe;
-      --border: #e5e7eb;
-      --card-bg: #ffffff;
-      --card-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-      --card-shadow-hover: 0 10px 30px rgba(0,0,0,0.1);
-      --green: #059669;
-      --green-light: #d1fae5;
-      --amber: #d97706;
-      --amber-light: #fef3c7;
-      --slate: #64748b;
-      --slate-light: #f1f5f9;
-      --purple: #7c3aed;
-      --purple-light: #ede9fe;
-      --radius: 10px;
+      --black: #0d0d0f; --white: #f6f2ea; --grey: #8a8a90; --grey-2: #2a2a2f;
+      --navy: #14305c; --saffron: #f2a541; --teal: #0a5040; --brick: #8f2d20; --ash: #d9d5cc;
+      /* The teal was #0f6e56 and the brick #b23a2a. Both carried the house
+         white at 5.56:1 and 5.33:1, which reads fine until the page takes an
+         opacity off it: .band-h .num at .7, .tile .upd/.stars/.url at .75 and
+         .band-h .sub at .85 composited them to 3.56, 3.86 and 4.48. A token
+         with no headroom cannot survive being dimmed, and these two were the
+         only bands without any: saffron sits at 9.46 and navy at 11.70, so
+         the same opacities are harmless there. Darkened to 8.42 and 7.33,
+         which leaves room for the dimming the design actually wants. */
+      --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+      --sans: "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --pad: clamp(1.1rem, 4vw, 3.5rem);
     }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #121212;
-        --bg-alt: #1a1b1e;
-        --text: #e7e7ea;
-        --text-secondary: #b4b6c0;
-        --text-muted: #8a8d98;
-        --accent: #58a6ff;
-        --accent-hover: #79b8ff;
-        --accent-light: rgba(88, 166, 255, 0.14);
-        --border: #2e2f33;
-        --card-bg: #1a1b1e;
-        --card-shadow: 0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
-        --card-shadow-hover: 0 10px 30px rgba(0,0,0,0.5);
-        --green: #3fb970;
-        --green-light: rgba(63, 185, 112, 0.15);
-        --amber: #e3a008;
-        --amber-light: rgba(227, 160, 8, 0.15);
-        --slate: #9aa4b2;
-        --slate-light: rgba(154, 164, 178, 0.14);
-        --purple: #a78bfa;
-        --purple-light: rgba(167, 139, 250, 0.15);
-      }
-      /* The banner is monochrome ink on white; inverted, its white ground
-         lands on exactly #121212 and disappears into the page. */
-      .hero-banner img { filter: invert(0.93) hue-rotate(180deg); }
-      .hero .hero-cta .btn-primary { color: var(--bg); }
-      .hero .hero-cta .btn-primary:hover { background: #cfd0d6; }
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 3.6rem; }
+    body { font-family: var(--sans); background: var(--black); color: var(--white); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; }
+    .mono { font-family: var(--mono); }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-      line-height: 1.7;
-      color: var(--text);
-      background: var(--bg);
-      -webkit-font-smoothing: antialiased;
-    }
+    /* top bar */
+    .top { position: sticky; top: 0; z-index: 30; background: var(--black); border-bottom: 2px solid var(--white); }
+    .top .in { display: flex; align-items: stretch; justify-content: space-between; height: 3.6rem; padding: 0 var(--pad); }
+    .brand { display: flex; align-items: center; gap: .6rem; font-family: var(--display); font-weight: 700; letter-spacing: 0; font-size: .9rem; text-transform: uppercase; white-space: nowrap; }
+    .brand svg { width: 28px; height: 28px; }
+    .top nav { display: flex; }
+    .top nav a { display: flex; align-items: center; padding: 0 1rem; font-family: var(--mono); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; border-left: 2px solid var(--white); white-space: nowrap; }
+    .top nav a:hover { background: var(--white); color: var(--black); }
+    @media (max-width: 760px) { .top nav a:not(.gh) { display: none; } .brand { font-size: .8rem; } .top nav a { padding: 0 .8rem; } }
 
-    .container { max-width: 980px; margin: 0 auto; padding: 0 1.5rem; }
+    /* hero */
+    .hero { padding: clamp(2.5rem, 7vw, 6rem) var(--pad) clamp(2rem, 5vw, 4rem); border-bottom: 2px solid var(--white); position: relative; overflow: hidden; }
+    .hero .mark { position: absolute; right: var(--pad); top: 2.5rem; width: clamp(120px, 22vw, 320px); opacity: .95; }
+    .hero .mark rect.o { animation: dash 24s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -400; } }
+    .word { font-family: var(--display); font-weight: 800; text-transform: uppercase; line-height: .88; letter-spacing: -.035em; font-size: clamp(2.6rem, 13vw, 12rem); }
+    .word span { display: block; }
+    .word .s2 { color: var(--saffron); }
+    .word .s3 { font-size: .38em; letter-spacing: 0; line-height: 1; margin-top: .35em; color: var(--white); font-weight: 700; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem; margin-top: 3rem; align-items: end; }
+    .hero p { font-size: clamp(1rem, 1.5vw, 1.2rem); max-width: 52ch; color: #d8d3c8; }
+    .hero p a { text-decoration: underline; text-decoration-color: var(--saffron); text-underline-offset: 3px; }
+    .counts { display: grid; grid-template-columns: repeat(4, 1fr); border: 2px solid var(--white); }
+    .counts div { padding: .9rem .9rem .8rem; border-left: 2px solid var(--white); }
+    .counts div:first-child { border-left: none; }
+    .counts b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1; }
+    .counts span { display: block; font-family: var(--mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--grey); margin-top: .35rem; }
+    .counts div.hi b { color: var(--saffron); }
+    .cta { margin-top: 1.6rem; display: flex; gap: .6rem; flex-wrap: wrap; }
+    .btn { display: inline-block; font-family: var(--mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; padding: .8rem 1.2rem; border: 2px solid var(--white); }
+    .btn:hover { background: var(--white); color: var(--black); }
+    .btn.fill { background: var(--saffron); border-color: var(--saffron); color: var(--black); }
+    .btn.fill:hover { background: var(--white); border-color: var(--white); }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; margin-top: 2rem; } .counts { grid-template-columns: 1fr 1fr; } .counts div:nth-child(3) { border-left: none; } .counts div:nth-child(n+3) { border-top: 2px solid var(--white); } .hero .mark { position: static; display: block; width: 72px; margin: 0 0 1.4rem auto; } }
 
-    /* Hero */
-    .hero {
-      background: var(--bg);
-      color: var(--text);
-      padding: 4rem 0 3rem;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-banner {
-      max-width: 420px;
-      margin: 0 auto 2rem;
-    }
-    .hero-banner img {
-      width: 100%;
-      height: auto;
-    }
-    .hero .tagline {
-      font-size: 1.15rem;
-      max-width: 640px;
-      margin: 0 auto 2rem;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      font-weight: 400;
-    }
-    .hero-cta {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .hero-cta .btn {
-      padding: 0.7rem 1.75rem;
-      font-size: 0.95rem;
-    }
-    .hero-cta .btn-primary {
-      background: var(--text);
-      color: #fff;
-      border: 1px solid var(--text);
-    }
-    .hero-cta .btn-primary:hover { background: #2d2d4e; }
-    .hero-cta .btn-ghost {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .hero-cta .btn-ghost:hover { background: var(--bg-alt); }
+    /* search bar */
+    .bar { position: sticky; top: 3.6rem; z-index: 25; background: var(--black); border-bottom: 2px solid var(--white); display: grid; grid-template-columns: 1fr auto; }
+    .bar input { font: 500 1rem var(--sans); padding: .9rem var(--pad); background: var(--black); color: var(--white); border: none; min-width: 0; }
+    .bar input::placeholder { color: var(--grey); }
+    .bar .st { display: flex; }
+    .bar .st button { font: 500 .74rem var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: 0 1rem; background: var(--black); color: var(--white); border: none; border-left: 2px solid var(--white); cursor: pointer; }
+    .bar .st button.on, .bar .st button:hover { background: var(--white); color: var(--black); }
+    .bar .cnt { font-family: var(--mono); font-size: .74rem; padding: 0 1rem; display: flex; align-items: center; color: var(--grey); border-left: 2px solid var(--white); white-space: nowrap; }
+    @media (max-width: 760px) { .bar { grid-template-columns: 1fr; position: static; } .bar .st { border-top: 2px solid var(--white); } .bar .st button { flex: 1; padding: .7rem 0; border-left: none; } .bar .st button + button { border-left: 2px solid var(--white); } .bar .cnt { display: none; } }
 
-    .hero-stats {
-      display: flex;
-      justify-content: center;
-      gap: 3rem;
-      margin-top: 2.5rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-    .hero-stat { text-align: center; }
-    .hero-stat strong {
-      display: block;
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .hero-stat span {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-weight: 500;
-    }
+    /* bands */
+    .band { padding: clamp(2rem, 5vw, 4rem) var(--pad); border-bottom: 2px solid var(--black); }
+    .band.navy { background: var(--navy); color: var(--white); --ink: var(--white); --bg: var(--navy); }
+    .band.saffron { background: var(--saffron); color: var(--black); --ink: var(--black); --bg: var(--saffron); }
+    .band.teal { background: var(--teal); color: var(--white); --ink: var(--white); --bg: var(--teal); }
+    .band.brick { background: var(--brick); color: var(--white); --ink: var(--white); --bg: var(--brick); }
+    .band.ash { background: var(--ash); color: var(--black); --ink: var(--black); }
+    .band.white { background: var(--white); color: var(--black); --ink: var(--black); }
+    .band.black { background: var(--black); color: var(--white); --ink: var(--white); }
+    .band-h { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+    .band-h h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: -.02em; line-height: .95; font-size: clamp(2rem, 6vw, 4.6rem); }
+    .band-h .sub { font-family: var(--mono); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+    .band-h .num { font-family: var(--mono); font-size: .78rem; opacity: .8; }
+    /* .num nested inside .sub multiplies the two: .85 x .8 = .68, which put
+       the brick band's count back under AA at 4.23:1. Opacities compound and
+       nothing warns you; the inner one is reset rather than retuned. */
+    .band-h .sub .num { opacity: 1; }
+    .band.hide { display: none; }
 
-    /* Sections */
-    section { padding: 4.5rem 0; }
-    section.alt { background: var(--bg-alt); }
-    .section-header { text-align: center; margin-bottom: 3rem; }
-    .section-header h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.75rem;
-      letter-spacing: -0.02em;
-    }
-    .section-header p {
-      color: var(--text-secondary);
-      font-size: 1.1rem;
-      max-width: 620px;
-      margin: 0 auto;
-      line-height: 1.7;
-    }
+    /* tiles */
+    .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0; border: 2px solid var(--ink); background-image: repeating-linear-gradient(45deg, transparent 0 7px, color-mix(in srgb, var(--ink) 28%, transparent) 7px 8px); }
+    .tile { display: flex; flex-direction: column; padding: 1.1rem 1.1rem 1rem; border: 1px solid var(--ink); margin: -.5px; min-height: 15rem; position: relative; background: var(--bg); transition: background .12s, color .12s; }
+    .tile:hover, .tile:focus-visible { background: var(--ink); color: var(--band); }
+    .band.navy .tile:hover, .band.navy .tile:focus-visible { --band: var(--navy); }
+    .band.saffron .tile:hover, .band.saffron .tile:focus-visible { --band: var(--saffron); }
+    .band.teal .tile:hover, .band.teal .tile:focus-visible { --band: var(--teal); }
+    .band.brick .tile:hover, .band.brick .tile:focus-visible { --band: var(--brick); }
+    .band.ash .tile:hover, .band.ash .tile:focus-visible { --band: var(--ash); }
+    .band.white .tile:hover, .band.white .tile:focus-visible { --band: var(--white); }
+    .tile .meta { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .8rem; }
+    .tile .stt { display: inline-flex; align-items: center; gap: .4rem; }
+    .tile .stt i { width: 9px; height: 9px; display: inline-block; background: currentColor; }
+    .tile .stt.stable i { background: transparent; border: 2px solid currentColor; }
+    .tile .stt.proto i { transform: rotate(45deg); }
+    .tile .meta .r { display: inline-flex; align-items: center; gap: .6rem; }
+    .tile .use { border: 1px solid currentColor; padding: .05rem .35rem; }
+    .tile .upd, .tile .stars { opacity: .75; }
+    .tile h3 { font-family: var(--display); font-weight: 700; font-size: 1.55rem; line-height: 1.05; letter-spacing: -.02em; margin-bottom: .55rem; }
+    .tile p { font-size: .88rem; line-height: 1.45; opacity: .92; flex: 1; }
+    .tile .foot { margin-top: .9rem; display: flex; justify-content: space-between; gap: .6rem; align-items: flex-end; font-family: var(--mono); font-size: .68rem; }
+    .tile .url { opacity: .75; word-break: break-all; }
+    .tile .tags { display: flex; gap: .3rem; flex-wrap: wrap; justify-content: flex-end; }
+    .tile .tags span { border: 1px solid currentColor; padding: .05rem .35rem; white-space: nowrap; }
+    .tile.hide { display: none; }
+    .tile.big { grid-column: span 1; }
+    @media (min-width: 900px) { .tile.big { grid-column: span 2; } .tile.big h3 { font-size: 2.2rem; } }
 
-    /* Problem section */
-    .problem-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      align-items: start;
-    }
-    .problem-text { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.8; }
-    .problem-text p { margin-bottom: 1rem; }
-    .problem-text strong { color: var(--text); }
+    /* start here */
+    .doors { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--ink); }
+    .door { padding: 1.4rem 1.3rem 1.3rem; border-left: 2px solid var(--ink); min-height: 14rem; display: flex; flex-direction: column; transition: background .12s, color .12s; }
+    .door:first-child { border-left: none; }
+    .door:hover, .door:focus-visible { background: var(--black); color: var(--white); }
+    .door .dom { font-family: var(--mono); font-size: .74rem; letter-spacing: .04em; margin-bottom: 1rem; }
+    .door h3 { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1; letter-spacing: -.02em; margin-bottom: .7rem; }
+    .door p { font-size: .92rem; flex: 1; }
+    .door .go { font-family: var(--mono); font-size: .78rem; margin-top: 1rem; text-transform: uppercase; letter-spacing: .06em; }
+    @media (max-width: 860px) { .doors { grid-template-columns: 1fr; } .door { border-left: none; border-top: 2px solid var(--ink); } .door:first-child { border-top: none; } }
 
-    .arch-box {
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
-      font-size: 0.82rem;
-      line-height: 2;
-      color: var(--text-secondary);
-    }
-    .arch-box strong { color: var(--text); font-weight: 600; }
-    .arch-label {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 0.75rem;
-      font-weight: 600;
-    }
+    /* prose + legend */
+    .two { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2.5rem; align-items: start; }
+    .prose p { font-size: 1.02rem; margin-bottom: .9rem; max-width: 60ch; }
+    .prose a { text-decoration: underline; text-underline-offset: 3px; }
+    .legend { border: 2px solid var(--ink); }
+    .legend div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: .9rem 1rem; border-top: 2px solid var(--ink); }
+    .legend div:first-child { border-top: none; }
+    .legend b { font-family: var(--mono); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; display: inline-flex; align-items: center; gap: .5rem; }
+    .legend b i { width: 10px; height: 10px; display: inline-block; background: currentColor; }
+    .legend b.stable i { background: transparent; border: 2px solid currentColor; }
+    .legend b.proto i { transform: rotate(45deg); }
+    .legend b.retired i { opacity: .35; }
+    .legend p { font-size: .9rem; }
+    @media (max-width: 860px) { .two { grid-template-columns: 1fr; } .legend div { grid-template-columns: 1fr; gap: .3rem; } }
 
-    /* Stack cards */
-    .stacks-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
-    }
+    /* retired */
+    .ret { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--ink); margin-bottom: 1.4rem; }
+    .ret div { padding: 1.1rem; border-left: 2px solid var(--ink); }
+    .ret div:first-child { border-left: none; }
+    .ret h3 { font-family: var(--display); font-weight: 700; font-size: 1.5rem; letter-spacing: -.02em; text-decoration: line-through; text-decoration-thickness: 2px; }
+    .ret p { font-size: .88rem; margin-top: .3rem; }
+    .notice p { font-size: .95rem; max-width: 70ch; margin-bottom: .7rem; }
+    .notice a { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 860px) { .ret { grid-template-columns: 1fr; } .ret div { border-left: none; border-top: 2px solid var(--ink); } .ret div:first-child { border-top: none; } }
 
-    .stack-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-    }
-    .stack-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--card-shadow-hover);
-      border-color: var(--accent);
-    }
-    .stack-card .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.75rem;
-    }
-    .stack-card h3 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text);
-      margin: 0;
-    }
-    .stack-card .description {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      line-height: 1.6;
-      margin-bottom: 1rem;
-      flex-grow: 1;
-    }
-    .stack-card .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    /* audience + about */
+    .aud { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 2px solid var(--ink); }
+    .aud div { padding: 1.1rem; border-left: 2px solid var(--ink); }
+    .aud div:first-child { border-left: none; }
+    .aud h3 { font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.1; margin-bottom: .4rem; }
+    .aud p { font-size: .88rem; }
+    @media (max-width: 860px) { .aud { grid-template-columns: 1fr 1fr; } .aud div:nth-child(3) { border-left: none; } .aud div:nth-child(n+3) { border-top: 2px solid var(--ink); } }
+    @media (max-width: 520px) { .aud { grid-template-columns: 1fr; } .aud div { border-left: none; border-top: 2px solid var(--ink); } .aud div:first-child { border-top: none; } }
+    .about { display: grid; grid-template-columns: 220px 1fr; gap: 2.2rem; align-items: start; }
+    .about img { width: 220px; height: 220px; object-fit: cover; filter: grayscale(1) contrast(1.1); border: 2px solid var(--white); }
+    .about h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -.02em; line-height: 1; margin-bottom: .8rem; }
+    .about p { max-width: 62ch; margin-bottom: .7rem; color: #d8d3c8; }
+    .about .links { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .8rem; }
+    .support { margin-top: 2.5rem; border: 2px solid var(--white); padding: 1.2rem 1.3rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    @media (max-width: 700px) { .about { grid-template-columns: 1fr; } .about img { width: 160px; height: 160px; } }
 
-    .tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      padding: 0.15rem 0.5rem;
-      border-radius: 4px;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-    }
-    .tag-lang { background: var(--accent-light); color: var(--accent); }
-    .tag-status-active { background: var(--green-light); color: var(--green); }
-    .tag-status-early { background: var(--amber-light); color: var(--amber); }
-    .tag-status-planned { background: var(--slate-light); color: var(--slate); }
-    .tag-status-stable { background: var(--accent-light); color: var(--accent-hover); }
-    .tag-status-retired { background: var(--slate-light); color: var(--slate); }
-
-    /* Platform cards */
-    .platform-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 1rem;
-    }
-    .platform-card {
-      display: block;
-      padding: 1.75rem;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: var(--radius);
-      box-shadow: var(--card-shadow);
-      text-decoration: none;
-      color: inherit;
-      transition: box-shadow .2s ease, transform .2s ease;
-    }
-    .platform-card:hover { box-shadow: var(--card-shadow-hover); transform: translateY(-2px); }
-    .platform-card h3 { font-size: 1.2rem; margin-bottom: .35rem; color: var(--accent); }
-    .platform-card .url { font-size: .82rem; color: var(--text-muted); display: block; margin-bottom: .6rem; }
-    .platform-card p { font-size: .93rem; color: var(--text-secondary); }
-
-    /* Notice */
-    .notice {
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--slate);
-      border-radius: var(--radius);
-      padding: 1.25rem 1.5rem;
-      margin-top: 2rem;
-    }
-    .notice p { font-size: .93rem; color: var(--text-secondary); }
-    .notice p + p { margin-top: .6rem; }
-
-    /* Tier labels */
-    .tier-label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .tier-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-    .tier-section { margin-bottom: 3rem; }
-    .tier-section:last-child { margin-bottom: 0; }
-
-    /* Planned stacks */
-    .planned-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
-    }
-    .planned-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      border-left: 3px solid var(--border);
-    }
-    .planned-card h4 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.35rem;
-    }
-    .planned-card p {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    /* How to use */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
-      counter-reset: step;
-    }
-    .step {
-      text-align: center;
-      padding: 1.5rem 1rem;
-      counter-increment: step;
-    }
-    .step::before {
-      content: counter(step);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      font-size: 1.1rem;
-      margin-bottom: 1rem;
-    }
-    .step h4 {
-      font-size: 1rem;
-      margin-bottom: 0.5rem;
-      color: var(--text);
-    }
-    .step p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
-
-    /* Audience */
-    .audience-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
-    }
-    .audience-card {
-      padding: 1.5rem;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--card-bg);
-    }
-    .audience-card h4 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.4rem;
-    }
-    .audience-card p {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    /* About */
-    .about-grid {
-      display: flex;
-      gap: 2.5rem;
-      align-items: flex-start;
-    }
-    .about-photo {
-      width: 160px;
-      min-width: 160px;
-      height: 160px;
-      border-radius: var(--radius);
-      object-fit: cover;
-    }
-    .about-text h3 {
-      margin-bottom: 0.5rem;
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
-    .about-text p {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      margin-bottom: 0.75rem;
-      line-height: 1.7;
-    }
-    .about-links {
-      display: flex;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-      margin-top: 0.75rem;
-    }
-    .about-links a {
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    .about-links a:hover { text-decoration: underline; }
-
-    /* Support banner */
-    .support-banner {
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2rem;
-      text-align: center;
-      margin-top: 3rem;
-    }
-    .support-banner p {
-      margin-bottom: 1rem;
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-block;
-      padding: 0.55rem 1.25rem;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
-    .btn-accent {
-      background: var(--accent);
-      color: #fff;
-      border: 1px solid var(--accent);
-    }
-    .btn-accent:hover { background: var(--accent-hover); }
-    .btn-outline {
-      background: transparent;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-    }
-    .btn-outline:hover { background: var(--accent-light); }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2.5rem 0;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-    footer a { color: var(--accent); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      margin-bottom: 1rem;
-      flex-wrap: wrap;
-    }
-    .footer-note {
-      margin-top: 0.75rem;
-      font-size: 0.78rem;
-      opacity: 0.7;
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .hero-banner { max-width: 320px; }
-      .hero { padding: 3rem 0 2.5rem; }
-      .hero-stats { gap: 2rem; }
-      .problem-grid { grid-template-columns: 1fr; }
-      .stacks-grid { grid-template-columns: 1fr; }
-      .planned-grid { grid-template-columns: 1fr 1fr; }
-      .steps { grid-template-columns: 1fr 1fr; }
-      .audience-grid { grid-template-columns: 1fr; }
-      .about-grid { flex-direction: column; align-items: center; text-align: center; }
-      .about-photo { width: 140px; min-width: 140px; height: 140px; }
-      .about-links { justify-content: center; }
-    }
-    @media (max-width: 480px) {
-      .hero-banner { max-width: 260px; }
-      .planned-grid { grid-template-columns: 1fr; }
-      .steps { grid-template-columns: 1fr; }
-    }
+    footer { padding: 2rem var(--pad) 2.5rem; font-size: .84rem; color: var(--grey); display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    footer .fl { display: flex; gap: 1.2rem; flex-wrap: wrap; font-family: var(--mono); font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; }
+    footer .fl a { color: var(--white); }
+    footer .fl a:hover { color: var(--saffron); }
+    footer .note { margin-top: .7rem; max-width: 60ch; font-size: .78rem; }
+    footer .contact a { color: var(--white); text-decoration: underline; }
+    footer .contact a:hover { color: var(--saffron); }
+    footer .r { text-align: right; }
+    footer .r a { color: var(--white); text-decoration: underline; }
+    @media (max-width: 700px) { footer { grid-template-columns: 1fr; } footer .r { text-align: left; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
 
-<!-- Hero -->
-<div class="hero">
-  <div class="container">
-    <div class="hero-banner">
-      <img src="banner/openstacks_banner.png" alt="OpenStacks for Change">
+<header class="top"><div class="in">
+  <a class="brand" href="#top" aria-label="OpenStacks for Change, home">
+    <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1.5" y="1.5" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 3"/><rect x="8" y="8" width="4" height="4" fill="currentColor"/><rect x="14" y="8" width="4" height="4" fill="currentColor"/><rect x="8" y="14" width="4" height="4" fill="currentColor"/><rect x="14" y="14" width="4" height="4" fill="currentColor"/></svg>
+    OpenStacks
+  </a>
+  <nav aria-label="Sections"><a href="#start">Start</a><a href="#labels">Labels</a><a href="#data">Repositories</a><a href="#about">About</a><a class="gh" href="https://github.com/Varnasr/OpenStacks-for-Change">GitHub ↗</a></nav>
+</div></header>
+
+<div class="hero" id="top">
+  <svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><rect class="o" x="6" y="6" width="108" height="108" fill="none" stroke="#f6f2ea" stroke-width="5" stroke-dasharray="16 10"/><rect x="38" y="38" width="18" height="18" fill="#f2a541"/><rect x="64" y="38" width="18" height="18" fill="#f6f2ea"/><rect x="38" y="64" width="18" height="18" fill="#f6f2ea"/><rect x="64" y="64" width="18" height="18" fill="#f2a541"/></svg>
+  <h1 class="word"><span class="s1">Open</span><span class="s2">Stacks</span><span class="s3">for Change</span></h1>
+  <div class="hero-grid">
+    <div>
+      <p>An index of open-source work on development research, data and policy. The public repositories of Varna Sri Raman, most of them about India, grouped by what they are for. Each one has a status label; the labels are defined below and in the <a href="https://github.com/Varnasr/OpenStacks-for-Change/blob/main/MAINTENANCE.md">maintenance policy</a>.</p>
+      <div class="cta"><a class="btn fill" href="#data">See the repositories</a><a class="btn" href="#start">Reader-facing sites</a></div>
     </div>
-    <p class="tagline">An index of open-source work on development research, data, and policy. Built in India, shared for impact.</p>
-    <div class="hero-cta">
-      <a href="#projects" class="btn btn-primary">Browse Projects</a>
-      <a href="https://github.com/Varnasr/OpenStacks-for-Change" class="btn btn-ghost">View on GitHub</a>
-    </div>
-    <div class="hero-stats">
-      <div class="hero-stat"><strong>20+</strong><span>Public Repositories</span></div>
-      <div class="hero-stat"><strong>4</strong><span>Live Sites</span></div>
-      <div class="hero-stat"><strong>5</strong><span>Research Toolkits</span></div>
-      <div class="hero-stat"><strong>MIT</strong><span>Licensed</span></div>
+    <div class="counts" aria-label="Counts on this page">
+      <div><b id="nProj">0</b><span>repositories</span></div>
+      <div><b id="nLive">0</b><span>live sites</span></div>
+      <div class="hi"><b id="nActive">0</b><span>active</span></div>
+      <div><b id="nStable">0</b><span>stable</span></div>
     </div>
   </div>
 </div>
 
+<div class="bar" id="bar">
+  <input type="search" id="q" placeholder="Search the repositories" aria-label="Search the repositories">
+  <div class="st" role="group" aria-label="Filter by status"><button class="on" data-s="">All</button><button data-s="active">Active</button><button data-s="stable">Stable</button><span class="cnt" id="count"></span></div>
+</div>
+
 <!-- Start here -->
-<section>
-  <div class="container">
-    <div class="section-header">
-      <h2>Start Here</h2>
-      <p>If you want the reader-facing version of this work rather than the source code, begin with these.</p>
-    </div>
-    <div class="platform-grid">
-      <a href="https://www.impactmojo.in" class="platform-card">
-        <h3>Impact Mojo</h3>
-        <span class="url">impactmojo.in</span>
-        <p>Teaching and practice platform for development economics and social research. Courses, case studies, and open teaching material.</p>
-      </a>
-      <a href="https://www.janvayu.in" class="platform-card">
-        <h3>JanVayu &#2332;&#2344;&#2357;&#2366;&#2351;&#2369;</h3>
-        <span class="url">janvayu.in</span>
-        <p>A citizen-led national archive of India&rsquo;s air quality crisis &mdash; data, stories, and sensor readings.</p>
-      </a>
-      <a href="https://whatcounts.in/" class="platform-card">
-        <h3>The Measurement Trap</h3>
-        <span class="url">whatcounts.in</span>
-        <p>Companion site to the forthcoming Routledge book on India&rsquo;s eight decades of counting itself.</p>
-      </a>
-    </div>
+<section class="band white" id="start">
+  <div class="band-h"><h2>Start here</h2><span class="sub">Three sites built on the repositories below. If you want to use the work rather than read the code, go to these. <span class="num"></span></span></div>
+  <div class="doors">
+    <a class="door" href="https://www.impactmojo.in"><span class="dom">impactmojo.in</span><h3>Impact Mojo</h3><p>Teaching and practice platform for development economics and social research: courses, case studies and open teaching material.</p><span class="go">Open ↗</span></a>
+    <a class="door" href="https://www.janvayu.in"><span class="dom">janvayu.in</span><h3>JanVayu जनवायु</h3><p>A citizen-led national archive of India's air quality crisis: data, stories and sensor readings.</p><span class="go">Open ↗</span></a>
+    <a class="door" href="https://whatcounts.in/"><span class="dom">whatcounts.in</span><h3>The Measurement Trap</h3><p>Companion site to the Routledge book, due in March 2027, on India's eight decades of counting itself.</p><span class="go">Open ↗</span></a>
   </div>
 </section>
 
 <!-- What this is -->
-<section class="alt">
-  <div class="container">
-    <div class="section-header">
-      <h2>What This Is</h2>
+<section class="band ash" id="labels">
+  <div class="band-h"><h2>What this is</h2><span class="sub">and what the labels mean <span class="num"></span></span></div>
+  <div class="two">
+    <div class="prose">
+      <p><strong>This site is an index.</strong> It holds no code or data of its own; every tile opens a repository on GitHub, and where a site is built from that repository the tile names its address. One tile, ImpactLex, has no repository of its own and opens the site itself. What the sites are for, and the rest of my work, is at <a href="https://idealog.works">idealog.works</a>. Each tile shows the month of the last push to its repository, read from GitHub once a week, and a star count once it reaches ten. A tile marked <em>in use</em> runs inside <a href="https://www.impactmojo.in">impactmojo.in</a>.</p>
+      <p>It started in 2025 as the home page for eight related "stacks". Four of them are in use and are listed under research toolkits. Three (RootStack, BridgeStack and ViewStack) were a database, an API and a dashboard that the toolkits did not need, and PolicyStack was replaced by PolicyDhara; all four are archived and listed at the bottom of the page.</p>
+      <p>Every repository has one of the four labels on the right. The <a href="https://github.com/Varnasr/OpenStacks-for-Change/blob/main/MAINTENANCE.md">maintenance policy</a> says what each label commits the maintainer to. Code is MIT-licensed unless a repository says otherwise; some written material is under Creative Commons. Each repository stands on its own, with its own README and no shared dependency.</p>
     </div>
-    <div class="problem-grid">
-      <div class="problem-text">
-        <p><strong>This site is an index, not a product.</strong> It points to the open-source repositories behind work in development economics, evaluation, and public-interest data.</p>
-        <p>It began in 2025 as the hub for a family of eight interlocking &ldquo;stacks.&rdquo; Some of those turned out to be genuinely useful and are still here, still working. Others were scaffolding for an ecosystem that never needed to exist, and have been retired.</p>
-        <p>Rather than leave that ambiguous, every repository below carries a status label that means something specific.</p>
-      </div>
-      <div>
-        <div class="arch-label">Status Labels</div>
-        <div class="arch-box">
-          <strong>Active</strong><br>
-          Under development. Issues get<br>
-          answered in days.<br><br>
-          <strong>Stable</strong><br>
-          Works and is correct. Not being<br>
-          developed. Bug reports welcome;<br>
-          replies take weeks.<br><br>
-          <strong>Retired</strong><br>
-          Archived, read-only. Kept public<br>
-          so links and citations survive.
-        </div>
-      </div>
+    <div class="legend" role="list">
+      <div role="listitem"><b><i></i>Active</b><p>Being worked on. Issues and pull requests get a reply within days.</p></div>
+      <div role="listitem"><b class="stable"><i></i>Stable</b><p>Works as described and is not being developed. Bug reports are welcome and may wait weeks for a reply. New features are unlikely.</p></div>
+      <div role="listitem"><b class="proto"><i></i>Prototype</b><p>Unfinished, and shared as it is. Prototypes are not indexed here; they stay in the Experiments sandbox until they get a repository of their own or are dropped.</p></div>
+      <div role="listitem"><b class="retired"><i></i>Retired</b><p>Archived on GitHub and read-only. Kept public so that links, citations and forks continue to work.</p></div>
     </div>
   </div>
 </section>
 
-<!-- Projects -->
-<section id="projects">
-  <div class="container">
-    <div class="section-header">
-      <h2>Projects</h2>
-      <p>Grouped by what they are for, with an honest status on each.</p>
-    </div>
-
-    <!-- Data and policy -->
-    <div class="tier-section">
-      <div class="tier-label">Data and Policy</div>
-      <div class="stacks-grid">
-
-        <a href="https://github.com/Varnasr/PolicyDhara" class="stack-card">
-          <div class="card-top">
-            <h3>PolicyDhara</h3>
-            <span class="tag tag-status-active">Active</span>
-          </div>
-          <p class="description">Auto-updating tracker of Indian government policy across development sectors. The maintained successor to PolicyStack.</p>
-          <div class="tags"><span class="tag tag-lang">Astro</span><span class="tag tag-lang">Open Data</span></div>
-        </a>
-
-        <a href="https://github.com/Varnasr/how-india-lives" class="stack-card">
-          <div class="card-top">
-            <h3>How India Lives</h3>
-            <span class="tag tag-status-active">Active</span>
-          </div>
-          <p class="description">205 state-level choropleth maps and 10 visual stories on India&rsquo;s diversity across demography, health, gender, economy, education, and environment.</p>
-          <div class="tags"><span class="tag tag-lang">HTML</span><span class="tag tag-lang">Maps</span></div>
-        </a>
-
-        <a href="https://github.com/Varnasr/someperspective" class="stack-card">
-          <div class="card-top">
-            <h3>Some Perspective</h3>
-            <span class="tag tag-status-stable">Stable</span>
-          </div>
-          <p class="description">Unfunded empirical study of India&rsquo;s political economy, 2004&ndash;2026. Three constructed indices, full dataset, replication code, and a working paper.</p>
-          <div class="tags"><span class="tag tag-lang">Data</span><span class="tag tag-lang">Replication</span></div>
-        </a>
-
-        <a href="https://github.com/Varnasr/Hyderabad-Electoral-Analysis" class="stack-card">
-          <div class="card-top">
-            <h3>Hyderabad Electoral Analysis</h3>
-            <span class="tag tag-status-stable">Stable</span>
-          </div>
-          <p class="description">Held for a generation, poor for a generation &mdash; AIMIM&rsquo;s five old-city seats, 1999&ndash;2023, against ward-level census, slum, and night-lights data, with a formal causal test and its limits stated. Formerly H-VSAINC.</p>
-          <div class="tags"><span class="tag tag-lang">HTML</span><span class="tag tag-lang">Elections</span><span class="tag tag-lang">Census</span></div>
-        </a>
-
-        <a href="https://github.com/Varnasr/BiharParichay-Project" class="stack-card">
-          <div class="card-top">
-            <h3>Bihar Parichay</h3>
-            <span class="tag tag-status-stable">Stable</span>
-          </div>
-          <p class="description">Interactive bilingual resource on Bihar &mdash; society, economy, caste, migration, climate, culture. A single offline-capable HTML file.</p>
-          <div class="tags"><span class="tag tag-lang">D3</span><span class="tag tag-lang">Leaflet</span><span class="tag tag-lang">Bilingual</span></div>
-        </a>
-
-      </div>
-    </div>
-
-    <!-- Teaching -->
-    <div class="tier-section">
-      <div class="tier-label">Teaching and Practice</div>
-      <div class="stacks-grid">
-
-        <a href="https://github.com/Varnasr/dev-case-studies" class="stack-card">
-          <div class="card-top">
-            <h3>Dev Case Studies</h3>
-            <span class="tag tag-status-active">Active</span>
-          </div>
-          <p class="description">200 real development case studies from 117 countries &mdash; searchable, filterable, and fully cited.</p>
-          <div class="tags"><span class="tag tag-lang">JavaScript</span></div>
-        </a>
-
-        <a href="https://github.com/Varnasr/development-discourses" class="stack-card">
-          <div class="card-top">
-            <h3>Development Discourses</h3>
-            <span class="tag tag-status-active">Active</span>
-          </div>
-          <p class="description">A curated open-access library of 500+ research papers, books, and grey literature for practitioners in South Asia.</p>
-          <div class="tags"><span class="tag tag-lang">JavaScript</span><span class="tag tag-lang">Open Access</span></div>
-        </a>
-
-        <a href="https://github.com/Varnasr/devdata-practice" class="stack-card">
-          <div class="card-top">
-            <h3>DevData Practice</h3>
-            <span class="tag tag-status-stable">Stable</span>
-          </div>
-          <p class="description">Realistic practice datasets for development economics &mdash; 10 generators producing 350k+ rows for teaching and training.</p>
-          <div class="tags"><span class="tag tag-lang">Python</span></div>
-        </a>
-
-        <a href="https://github.com/Varnasr/deveconomics-toolkit" class="stack-card">
-          <div class="card-top">
-            <h3>DevEconomics Toolkit</h3>
-            <span class="tag tag-status-stable">Stable</span>
-          </div>
-          <p class="description">11 interactive Shiny apps for impact evaluation, poverty analysis, program design, and data exploration.</p>
-          <div class="tags"><span class="tag tag-lang">R</span><span class="tag tag-lang">Shiny</span></div>
-        </a>
-
-        <a href="https://github.com/Varnasr/The-Real-Middle" class="stack-card">
-          <div class="card-top">
-            <h3>The Real Middle</h3>
-            <span class="tag tag-status-stable">Stable</span>
-          </div>
-          <p class="description">Interactive game revealing where you actually stand in India&rsquo;s income distribution. Most people guess wrong.</p>
-          <div class="tags"><span class="tag tag-lang">React</span></div>
-        </a>
-
-      </div>
-    </div>
-
-    <!-- Toolkits -->
-    <div class="tier-section">
-      <div class="tier-label">Research Toolkits &mdash; the OpenStacks</div>
-      <div class="stacks-grid">
-
-        <a href="https://github.com/Varnasr/InsightStack" class="stack-card">
-          <div class="card-top">
-            <h3>InsightStack</h3>
-            <span class="tag tag-status-stable">Stable</span>
-          </div>
-          <p class="description">The largest of the set. MEL calculators, visual frameworks, research documentation templates, and a full econometrics module (DiD, PSM, IV/2SLS, RDD, sensitivity analysis).</p>
-          <div class="tags"><span class="tag tag-lang">Stata</span><span class="tag tag-lang">Python</span><span class="tag tag-lang">R</span><span class="tag tag-lang">Observable</span></div>
-        </a>
-
-        <a href="https://github.com/Varnasr/FieldStack" class="stack-card">
-          <div class="card-top">
-            <h3>FieldStack</h3>
-            <span class="tag tag-status-stable">Stable</span>
-          </div>
-          <p class="description">The applied fieldwork lifecycle &mdash; survey design, sample size, sampling weights, complex survey analysis, cost-effectiveness, qualitative coding, and batch Quarto reporting.</p>
-          <div class="tags"><span class="tag tag-lang">R</span><span class="tag tag-lang">Quarto</span><span class="tag tag-lang">KoboToolbox</span></div>
-        </a>
-
-        <a href="https://github.com/Varnasr/EquityStack" class="stack-card">
-          <div class="card-top">
-            <h3>EquityStack</h3>
-            <span class="tag tag-status-stable">Stable</span>
-          </div>
-          <p class="description">Development data workflows across health, gender, education, and climate equity. Impact evaluation module and a data cleaning pipeline with automatic logging.</p>
-          <div class="tags"><span class="tag tag-lang">Python</span><span class="tag tag-lang">Jupyter</span><span class="tag tag-lang">Pandas</span></div>
-        </a>
-
-        <a href="https://github.com/Varnasr/PolicyStack" class="stack-card">
-          <div class="card-top">
-            <h3>PolicyStack</h3>
-            <span class="tag tag-status-stable">Stable</span>
-          </div>
-          <p class="description">South Asia policy tracker &mdash; 15 flagship schemes, 4 years of budget data, and performance indicators. Superseded for new work by PolicyDhara.</p>
-          <div class="tags"><span class="tag tag-lang">Python</span><span class="tag tag-lang">CSV</span></div>
-        </a>
-
-        <a href="https://github.com/Varnasr/SignalStack" class="stack-card">
-          <div class="card-top">
-            <h3>SignalStack</h3>
-            <span class="tag tag-status-stable">Stable</span>
-          </div>
-          <p class="description">Companion archive for the Research Rundown newsletter &mdash; issues, featured tools, method spotlights, and curated resources.</p>
-          <div class="tags"><span class="tag tag-lang">Markdown</span><span class="tag tag-lang">Substack</span></div>
-        </a>
-
-      </div>
-    </div>
-
-    <!-- Writing and utilities -->
-    <div class="tier-section">
-      <div class="tier-label">Writing and Utilities</div>
-      <div class="stacks-grid">
-
-        <a href="https://github.com/Varnasr/the-measurement-trap" class="stack-card">
-          <div class="card-top">
-            <h3>The Measurement Trap</h3>
-            <span class="tag tag-status-active">Active</span>
-          </div>
-          <p class="description">Companion site for the forthcoming Routledge book on India&rsquo;s quest for social progress through eight decades of measurement.</p>
-          <div class="tags"><span class="tag tag-lang">HTML</span></div>
-        </a>
-
-        <a href="https://github.com/Varnasr/theverylastsuperhero" class="stack-card">
-          <div class="card-top">
-            <h3>The Very Last Superhero</h3>
-            <span class="tag tag-status-active">Active</span>
-          </div>
-          <p class="description">An illustrated speculative fiction novel set in a climate-collapsed India, following a 14-year-old girl through AI, memory, and resistance.</p>
-          <div class="tags"><span class="tag tag-lang">Astro</span><span class="tag tag-lang">Fiction</span></div>
-        </a>
-
-        <a href="https://github.com/Varnasr/CandidateDossier" class="stack-card">
-          <div class="card-top">
-            <h3>CandidateDossier</h3>
-            <span class="tag tag-status-stable">Stable</span>
-          </div>
-          <p class="description">CSV to LaTeX to PDF generator for uniform, privacy-masked candidate dossiers. Runs via Netlify Functions or Overleaf.</p>
-          <div class="tags"><span class="tag tag-lang">LaTeX</span><span class="tag tag-lang">Netlify</span></div>
-        </a>
-
-        <a href="https://github.com/Varnasr/Experiments" class="stack-card">
-          <div class="card-top">
-            <h3>Experiments</h3>
-            <span class="tag tag-status-stable">Sandbox</span>
-          </div>
-          <p class="description">Prototypes, proofs-of-concept, and sandbox work. Expect rough edges &mdash; nothing here is a finished thing.</p>
-          <div class="tags"><span class="tag tag-lang">Mixed</span></div>
-        </a>
-
-      </div>
-    </div>
-
-    <!-- Retired -->
-    <div class="tier-section">
-      <div class="tier-label">Retired &mdash; archived and read-only</div>
-      <div class="planned-grid">
-        <div class="planned-card">
-          <h4>RootStack</h4>
-          <p>SQLite and PostgreSQL schemas for the shared data layer</p>
-        </div>
-        <div class="planned-card">
-          <h4>BridgeStack</h4>
-          <p>FastAPI backend serving RootStack to frontends</p>
-        </div>
-        <div class="planned-card">
-          <h4>ViewStack</h4>
-          <p>React dashboard for exploring the data</p>
-        </div>
-        <div class="planned-card">
-          <h4>ImpactLex</h4>
-          <p>An earlier lexicon project</p>
-        </div>
-      </div>
-      <div class="notice">
-        <p>These three formed a database &rarr; API &rarr; dashboard pipeline. It was the most expensive part of this project to maintain and the least used &mdash; and the research toolkits never depended on it. Nothing has been deleted: the code stays public, forkable, and citable.</p>
-        <p>Four further stacks &mdash; ClimateStack, EduStack, SocialStack, and InfraStack &mdash; sat on a published roadmap for a year without a line of code written. That roadmap has been withdrawn rather than left standing as a promise to readers. The needs behind it are better served by How India Lives, PolicyDhara, and JanVayu.</p>
-      </div>
-    </div>
-
+<!-- Data and policy -->
+<section class="band navy group" id="data" data-g="data">
+  <div class="band-h"><h2>Data and policy</h2><span class="sub">explorers, trackers and datasets <span class="num"></span></span></div>
+  <div class="tiles">
+    <a class="tile big" data-s="active" data-live="1" href="https://github.com/Varnasr/how-india-lives"><span class="meta"><span class="stt active"><i></i>active</span><span class="no"></span></span><h3>How India Lives</h3><p>259 state-level choropleth maps and 10 visual stories on India's diversity across demography, health, gender, economy, education and environment, with an interactive map of 106 indicators.</p><span class="foot"><span class="url">howindialives.impactmojo.in · github.com/Varnasr/how-india-lives</span><span class="tags"><span>HTML</span><span>maps</span></span></span></a>
+    <a class="tile" data-s="active" data-use="impactmojo.in" data-live="1" href="https://github.com/Varnasr/PolicyDhara"><span class="meta"><span class="stt active"><i></i>active</span><span class="no"></span></span><h3>PolicyDhara</h3><p>Auto-updating tracker of Indian government policy across development sectors. The maintained successor to PolicyStack.</p><span class="foot"><span class="url">policydhara.impactmojo.in · github.com/Varnasr/PolicyDhara</span><span class="tags"><span>Astro</span><span>open data</span></span></span></a>
+    <a class="tile" data-s="active" data-live="1" href="https://github.com/Varnasr/INDIA-DATA"><span class="meta"><span class="stt active"><i></i>active</span><span class="no"></span></span><h3>Off the Roll</h3><p>Who was struck off India's electoral rolls in the 2025-26 Special Intensive Revision: across India, in Bihar, in five Old City constituencies of Hyderabad, and in Tamil Nadu, Karnataka, West Bengal and Kerala.</p><span class="foot"><span class="url">offtheroll.in · github.com/Varnasr/INDIA-DATA</span><span class="tags"><span>elections</span><span>electoral rolls</span></span></span></a>
+    <a class="tile" data-s="active" data-live="1" href="https://github.com/Varnasr/sdg-progress-tracker"><span class="meta"><span class="stt active"><i></i>active</span><span class="no"></span></span><h3>SDG Progress Tracker</h3><p>India's progress on all 17 UN Sustainable Development Goals: scores, trends, radar charts and category breakdowns.</p><span class="foot"><span class="url">sdgtracker.impactmojo.in · github.com/Varnasr/sdg-progress-tracker</span><span class="tags"><span>Chart.js</span><span>SDGs</span></span></span></a>
+    <a class="tile" data-s="active" data-live="1" href="https://github.com/Varnasr/india-development-indicators"><span class="meta"><span class="stt active"><i></i>active</span><span class="no"></span></span><h3>India Development Indicators</h3><p>Interactive dashboard across economic, health, education, infrastructure and environmental indicators, pulling live from the World Bank Open Data API.</p><span class="foot"><span class="url">devindicators.impactmojo.in · github.com/Varnasr/india-development-indicators</span><span class="tags"><span>World Bank API</span><span>Chart.js</span></span></span></a>
+    <a class="tile" data-s="active" data-live="1" href="https://github.com/Varnasr/climate-trace-india"><span class="meta"><span class="stt active"><i></i>active</span><span class="no"></span></span><h3>Climate TRACE India</h3><p>Satellite-verified, facility-level greenhouse-gas emissions for India: power, manufacturing, transport, fossil fuels, agriculture and waste, including the top-emitting coal and steel plants.</p><span class="foot"><span class="url">climatetrace.impactmojo.in · github.com/Varnasr/climate-trace-india</span><span class="tags"><span>Climate TRACE</span><span>emissions</span></span></span></a>
+    <a class="tile" data-s="active" data-live="1" href="https://github.com/Varnasr/industry-conglomerates-database"><span class="meta"><span class="stt active"><i></i>active</span><span class="no"></span></span><h3>Industry Conglomerates Tracker</h3><p>Open geographic database of 386 major Adani and Ambani infrastructure projects, 1998 to 2026, searchable and filterable, with government-support classification.</p><span class="foot"><span class="url">industrygroups.impactmojo.in · github.com/Varnasr/industry-conglomerates-database</span><span class="tags"><span>open data</span><span>mapping</span></span></span></a>
+    <a class="tile" data-s="active" data-live="1" href="https://www.whogavetheorder.in/"><span class="meta"><span class="stt active"><i></i>active</span><span class="no"></span></span><h3>WhoGaveTheOrder.in</h3><p>Citizen-led accountability archive asking who authorised the use of state power against citizens. A six-state evidence grammar, a page for each incident, an evidence library, a calendar of court hearings and committee sittings, letters asking offices to preserve their records, and a log of what has been asked of public offices.</p><span class="foot"><span class="url">whogavetheorder.in · github.com/Varnasr/whogavetheorder</span><span class="tags"><span>evidence archive</span><span>RTI</span></span></span></a>
+    <a class="tile" data-s="stable" data-live="1" href="https://github.com/Varnasr/someperspective"><span class="meta"><span class="stt stable"><i></i>stable</span><span class="no"></span></span><h3>Some Perspective</h3><p>Unfunded empirical study of India's political economy, 2004 to 2026. Three constructed indices, the full dataset, replication code and a working paper.</p><span class="foot"><span class="url">someperspective.info · github.com/Varnasr/someperspective</span><span class="tags"><span>data</span><span>replication</span></span></span></a>
+    <a class="tile big" data-s="active" data-live="1" href="https://github.com/Varnasr/Hyderabad-Electoral-Analysis"><span class="meta"><span class="stt active"><i></i>active</span><span class="no"></span></span><h3>Hyderabad Electoral Analysis</h3><p>Five old-city seats, one winner since 1999, and still the poorest part of Hyderabad. Ward-level census data shows the gap is in work and income rather than services or slums: water and drainage are at full parity, but a third fewer people have jobs. The only gaps that closed since 2011 were closed by national schemes. Includes a run of the standard causal test, which cannot answer either way from public data.</p><span class="foot"><span class="url">varnasr.github.io/Hyderabad-Electoral-Analysis · github.com/Varnasr/Hyderabad-Electoral-Analysis</span><span class="tags"><span>elections</span><span>census</span><span>data</span></span></span></a>
+    <a class="tile" data-s="stable" data-live="1" href="https://github.com/Varnasr/BiharParichay-Project"><span class="meta"><span class="stt stable"><i></i>stable</span><span class="no"></span></span><h3>Bihar Parichay</h3><p>Interactive bilingual resource on Bihar: society, economy, caste, migration, climate, culture. A single offline-capable HTML file.</p><span class="foot"><span class="url">bihar-parichayproject.netlify.app · github.com/Varnasr/BiharParichay-Project</span><span class="tags"><span>D3</span><span>Leaflet</span><span>bilingual</span></span></span></a>
   </div>
 </section>
 
-<!-- Who this is for -->
-<section class="alt">
-  <div class="container">
-    <div class="section-header">
-      <h2>Who This Is For</h2>
-      <p>Development practitioners working across health, education, gender equity, climate, and governance &mdash; primarily in India and South Asia.</p>
-    </div>
-    <div class="audience-grid">
-      <div class="audience-card">
-        <h4>Development Practitioners</h4>
-        <p>Ready-to-use analysis tools for MEL, impact assessment, and program design across health, education, gender, and climate.</p>
-      </div>
-      <div class="audience-card">
-        <h4>Researchers and Evaluators</h4>
-        <p>Reproducible scripts, sample data, and evaluation frameworks grounded in real South Asian fieldwork.</p>
-      </div>
-      <div class="audience-card">
-        <h4>Data Analysts in NGOs</h4>
-        <p>Python, R, and Stata templates that work with the data formats and analysis patterns you actually use.</p>
-      </div>
-      <div class="audience-card">
-        <h4>Students and Educators</h4>
-        <p>Practice datasets, guided notebooks, case studies, and real-world examples for development economics and public policy courses.</p>
-      </div>
-    </div>
+<!-- Teaching -->
+<section class="band saffron group" id="teach" data-g="teach">
+  <div class="band-h"><h2>Teaching and practice</h2><span class="sub">case studies, libraries, practice data <span class="num"></span></span></div>
+  <div class="tiles">
+    <a class="tile" data-s="active" data-use="impactmojo.in" data-live="1" href="https://github.com/Varnasr/dev-case-studies"><span class="meta"><span class="stt active"><i></i>active</span><span class="no"></span></span><h3>Dev Case Studies</h3><p>208 real development case studies from 117 countries, searchable, filterable and fully cited.</p><span class="foot"><span class="url">varnasr.github.io/dev-case-studies · github.com/Varnasr/dev-case-studies</span><span class="tags"><span>JavaScript</span></span></span></a>
+    <a class="tile" data-s="active" data-use="impactmojo.in" data-live="1" href="https://github.com/Varnasr/development-discourses"><span class="meta"><span class="stt active"><i></i>active</span><span class="no"></span></span><h3>Development Discourses</h3><p>A curated library of 687 research papers, books and grey literature for practitioners in South Asia, open access first.</p><span class="foot"><span class="url">devdiscourses.impactmojo.in · github.com/Varnasr/development-discourses</span><span class="tags"><span>JavaScript</span><span>open access</span></span></span></a>
+    <a class="tile" data-s="stable" data-use="impactmojo.in" data-live="1" href="https://github.com/Varnasr/devdata-practice"><span class="meta"><span class="stt stable"><i></i>stable</span><span class="no"></span></span><h3>DevData Practice</h3><p>Realistic practice datasets for development economics: 36 generators producing 840,000+ rows for teaching and training.</p><span class="foot"><span class="url">varnasr.github.io/devdata-practice · github.com/Varnasr/devdata-practice</span><span class="tags"><span>Python</span></span></span></a>
+    <a class="tile" data-s="stable" data-use="impactmojo.in" href="https://github.com/Varnasr/deveconomics-toolkit"><span class="meta"><span class="stt stable"><i></i>stable</span><span class="no"></span></span><h3>DevEconomics Toolkit</h3><p>11 interactive Shiny apps for impact evaluation, poverty analysis, program design and data exploration.</p><span class="foot"><span class="url">github.com/Varnasr/deveconomics-toolkit</span><span class="tags"><span>R</span><span>Python</span><span>Shiny</span></span></span></a>
+    <a class="tile" data-s="active" data-live="1" href="https://www.impactmojo.in/impactlex/"><span class="meta"><span class="stt active"><i></i>active</span><span class="no"></span></span><h3>ImpactLex</h3><p>Development-sector glossary and companion to Impact Mojo: 494 terms, with 5 case studies, 10 worked formulae and cross-references to where each term is taught. Offline-capable PWA.</p><span class="foot"><span class="url">impactmojo.in/impactlex</span><span class="tags"><span>glossary</span><span>PWA</span></span></span></a>
+  </div>
+</section>
+
+<!-- Toolkits -->
+<section class="band teal group" id="stacks" data-g="stack">
+  <div class="band-h"><h2>Research toolkits</h2><span class="sub">three stacks and the newsletter archive <span class="num"></span></span></div>
+  <div class="tiles">
+    <a class="tile big" data-s="stable" data-live="1" href="https://github.com/Varnasr/InsightStack"><span class="meta"><span class="stt stable"><i></i>stable</span><span class="no"></span></span><h3>InsightStack</h3><p>MEL tools, calculators, research documentation and loaders for survey microdata. Six browser calculators, DHS and PLFS loaders in Stata, R and Python, an econometrics module (DiD, PSM, IV/2SLS, RDD), tested validation and labelling tools, and templates for the documents an evaluation produces. DOI 10.5281/zenodo.15245182.</p><span class="foot"><span class="url">varnasr.github.io/InsightStack · github.com/Varnasr/InsightStack</span><span class="tags"><span>Stata</span><span>Python</span><span>R</span><span>SPSS</span></span></span></a>
+    <a class="tile" data-s="stable" data-live="1" href="https://github.com/Varnasr/FieldStack"><span class="meta"><span class="stt stable"><i></i>stable</span><span class="no"></span></span><h3>FieldStack</h3><p>R for the checks a survey team runs while data is being collected (duplicates, duration, enumerator monitoring, back checks, GPS) and for sample size, weights and design-based estimates after. Base R in the field; the survey package for analysis.</p><span class="foot"><span class="url">varnasr.github.io/FieldStack · github.com/Varnasr/FieldStack</span><span class="tags"><span>R</span><span>Quarto</span><span>ODK</span></span></span></a>
+    <a class="tile" data-s="stable" data-live="1" href="https://github.com/Varnasr/EquityStack"><span class="meta"><span class="stt stable"><i></i>stable</span><span class="no"></span></span><h3>EquityStack</h3><p>Inequality measurement and design-based survey estimation in Python: Gini, Theil, Atkinson, the concentration index with its corrections, decomposition, benefit incidence, and standard errors for stratified clustered surveys. 101 tests.</p><span class="foot"><span class="url">varnasr.github.io/EquityStack · github.com/Varnasr/EquityStack</span><span class="tags"><span>Python</span><span>pandas</span></span></span></a>
+    <a class="tile" data-s="stable" data-live="1" href="https://github.com/Varnasr/SignalStack"><span class="meta"><span class="stt stable"><i></i>stable</span><span class="no"></span></span><h3>SignalStack</h3><p>The Research Rundown newsletter, archived and indexed: every post in full, the recurring sections gathered into reference pages, and four tested scripts from its methods notes.</p><span class="foot"><span class="url">varnasr.github.io/SignalStack · github.com/Varnasr/SignalStack</span><span class="tags"><span>Markdown</span><span>Python</span></span></span></a>
+  </div>
+</section>
+
+<!-- Writing and utilities -->
+<section class="band brick group" id="writing" data-g="write">
+  <div class="band-h"><h2>Writing and utilities</h2><span class="sub">books, fiction, small tools <span class="num"></span></span></div>
+  <div class="tiles">
+    <a class="tile" data-s="active" data-live="1" href="https://github.com/Varnasr/the-measurement-trap"><span class="meta"><span class="stt active"><i></i>active</span><span class="no"></span></span><h3>The Measurement Trap</h3><p>Companion site for <em>The Measurement Trap: India's Quest for Social Progress Through Eight Decades</em> (Routledge, March 2027; ISBN 9781041436744). It offers orientation and a sourced chronology, and does not reproduce the manuscript.</p><span class="foot"><span class="url">whatcounts.in · github.com/Varnasr/the-measurement-trap</span><span class="tags"><span>Eleventy</span></span></span></a>
+    <a class="tile" data-s="active" data-live="1" href="https://github.com/Varnasr/theverylastsuperhero"><span class="meta"><span class="stt active"><i></i>active</span><span class="no"></span></span><h3>The Very Last Superhero</h3><p>An illustrated speculative fiction novel set in a climate-collapsed India, following a 14-year-old girl through AI, memory and resistance.</p><span class="foot"><span class="url">postheroic.world · github.com/Varnasr/theverylastsuperhero</span><span class="tags"><span>Astro</span><span>fiction</span></span></span></a>
+    <a class="tile" data-s="stable" data-live="1" href="https://github.com/Varnasr/CandidateDossier"><span class="meta"><span class="stt stable"><i></i>stable</span><span class="no"></span></span><h3>CandidateDossier</h3><p>CSV to PDF generator for uniform candidate dossiers, one candidate per page, with phone numbers and emails masked. It runs in the browser, and the PDF comes from the browser's print dialogue.</p><span class="foot"><span class="url">varnasr.github.io/CandidateDossier · github.com/Varnasr/CandidateDossier</span><span class="tags"><span>HTML</span><span>client-side</span></span></span></a>
+    <a class="tile big" data-s="active" data-live="1" href="https://github.com/Varnasr/Experiments"><span class="meta"><span class="stt active"><i></i>active</span><span class="no"></span></span><h3>Experiments</h3><p>The sandbox. Small browser tools are built and indexed there, and are not listed here; anything that lasts moves to a repository of its own and appears on this page.</p><span class="foot"><span class="url">idealogworks.foo · github.com/Varnasr/Experiments</span><span class="tags"><span>HTML</span><span>no dependencies</span></span></span></a>
+  </div>
+</section>
+
+<p class="band black" id="empty" hidden style="font-family:var(--mono);font-size:.9rem">Nothing matches that. Clear the search or the status filter.</p>
+
+<!-- Retired -->
+<section class="band ash" id="retired">
+  <div class="band-h"><h2>Retired</h2><span class="sub">Archived and read-only. The code is still public and can be forked or cited. <span class="num"></span></span></div>
+  <div class="ret">
+    <div><h3>RootStack</h3><p>SQLite and PostgreSQL schemas for the shared data layer.</p></div>
+    <div><h3>BridgeStack</h3><p>FastAPI backend serving RootStack to frontends.</p></div>
+    <div><h3>ViewStack</h3><p>React dashboard for exploring the data.</p></div>
+    <div><h3>PolicyStack</h3><p>South Asia policy tracker: 15 flagship schemes and four years of budget data as static CSVs. Replaced by <a href="https://github.com/Varnasr/PolicyDhara">PolicyDhara</a>, which updates itself.</p></div>
+  </div>
+  <div class="notice">
+    <p>RootStack, BridgeStack and ViewStack were a database, an API and a dashboard, built as one pipeline. It cost the most to maintain, was used the least, and the research toolkits never depended on it. PolicyStack was a hand-maintained dataset; PolicyDhara does the same job and updates itself.</p>
+    <p><strong>ImpactLex is not on this list.</strong> Its old repository is archived, but the project graduated into <a href="https://www.impactmojo.in/impactlex/">Impact Mojo</a> rather than winding down; it is listed under Teaching and practice above. An archived repository and a finished project are not the same thing.</p>
+    <p>Four further stacks (ClimateStack, EduStack, SocialStack and InfraStack) sat on a published roadmap for a year without a line of code written. That roadmap has been withdrawn rather than left standing as a promise to readers. The needs behind it are better served by How India Lives, PolicyDhara and JanVayu.</p>
+  </div>
+</section>
+
+<!-- Who it is for -->
+<section class="band white" id="for">
+  <div class="band-h"><h2>Who this is for</h2><span class="sub">People working on health, education, gender, climate and governance, mostly in India and South Asia. <span class="num"></span></span></div>
+  <div class="aud">
+    <div><h3>Practitioners</h3><p>Analysis tools for monitoring and evaluation, impact assessment and programme design.</p></div>
+    <div><h3>Researchers and evaluators</h3><p>Scripts, sample data and evaluation frameworks from fieldwork in South Asia.</p></div>
+    <div><h3>Analysts in NGOs</h3><p>Python, R and Stata templates for the data formats the sector uses.</p></div>
+    <div><h3>Students and teachers</h3><p>Practice datasets, notebooks, case studies and worked examples for development economics and public policy courses.</p></div>
   </div>
 </section>
 
 <!-- About -->
-<section>
-  <div class="container">
-    <div class="about-grid">
-      <img src="photo.jpg" alt="Dr. Varna Sri Raman" class="about-photo">
-      <div class="about-text">
-        <h3>Dr. Varna Sri Raman</h3>
-        <p>Development economist, social researcher, and licensed social justice worker with 20+ years of experience across public health, education, gender equity, and climate resilience in India and South Asia.</p>
-        <p>Has led programme design, MEL strategies, and research with Oxfam, UNICEF, Gates Foundation, PLAN India, and BBC Media Action. Founder of StoryWell Books.</p>
-        <div class="about-links">
-          <a href="https://github.com/Varnasr">GitHub</a>
-          <a href="https://x.com/varna">Twitter</a>
-          <a href="https://on-web.link/varna">Web</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="support-banner">
-      <p>If this work is useful to you, you can support it directly.</p>
-      <a href="support.html" class="btn btn-accent">Support via UPI</a>
+<section class="band black" id="about">
+  <div class="about">
+    <img src="photo.jpg" alt="Dr. Varna Sri Raman">
+    <div>
+      <h2>Dr. Varna Sri Raman</h2>
+      <p>Development economist, social researcher and licensed social justice worker. Twenty years of work on public health, education, gender and climate in India and South Asia.</p>
+      <p>Has led programme design, evaluation and research for Oxfam, UNICEF, the Gates Foundation, PLAN India and BBC Media Action. Founder of StoryWell Books.</p>
+      <div class="links"><a class="btn" href="https://github.com/Varnasr">GitHub ↗</a><a class="btn" href="https://x.com/varna">X ↗</a><a class="btn" href="https://idealog.works">Web ↗</a></div>
     </div>
   </div>
+  <div class="support"><p>If this work is useful to you, you can support it by UPI.</p><a class="btn fill" href="support.html">Support via UPI</a></div>
 </section>
 
-<!-- Footer -->
 <footer>
-  <div class="container">
-    <div class="footer-links">
-      <a href="https://github.com/Varnasr/OpenStacks-for-Change">GitHub</a>
-      <a href="https://github.com/Varnasr/OpenStacks-for-Change/blob/main/MAINTENANCE.md">Maintenance Policy</a>
-      <a href="https://github.com/Varnasr/.github/blob/main/CONTRIBUTING.md">Contributing</a>
-      <a href="https://github.com/Varnasr/.github/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a>
-      <a href="https://github.com/Varnasr/OpenStacks-for-Change/blob/main/CITATION.cff">Cite This Work</a>
-    </div>
-    <p>MIT License. Built by <a href="https://github.com/Varnasr">Varna Sri Raman</a> in Delhi, India.</p>
-    <p class="footer-note">AI tools were used for documentation and code generation support. All decisions, designs, datasets, and content curation are entirely the creator&rsquo;s.</p>
+  <div>
+    <div class="fl"><a href="https://github.com/Varnasr/OpenStacks-for-Change">GitHub</a><a href="https://github.com/Varnasr/OpenStacks-for-Change/blob/main/MAINTENANCE.md">Maintenance policy</a><a href="https://github.com/Varnasr/.github/blob/main/CONTRIBUTING.md">Contributing</a><a href="https://github.com/Varnasr/.github/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a><a href="https://github.com/Varnasr/OpenStacks-for-Change/blob/main/CITATION.cff">Cite this work</a></div>
+    <p class="note">AI tools were used for documentation and code. The decisions, designs, datasets and selection of projects are the author's.</p>
+    <p class="note contact">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20openstacks.dev">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20openstacks.dev.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>
   </div>
+  <div class="r"><p>MIT License. Built by <a href="https://github.com/Varnasr">Varna Sri Raman</a> in Delhi, India.</p></div>
 </footer>
 
+<script>
+(function () {
+  'use strict';
+  // fit the wordmark to the width it has, whatever the font's real width is
+  var word = document.querySelector('.word'), hero = document.querySelector('.hero'), mark = document.querySelector('.hero .mark');
+  function fit() {
+    var cs = getComputedStyle(hero), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+    var wide = window.innerWidth > 860, avail = hero.clientWidth - pad - (wide ? mark.getBoundingClientRect().width + 32 : 0);
+    var fs = wide ? Math.min(192, window.innerWidth * 0.13) : window.innerWidth * 0.2; fs = Math.max(fs, 40); word.style.fontSize = fs + 'px';
+    var r = document.createRange(), span = word.querySelector('.s2');
+    for (var i = 0; i < 12; i++) { r.selectNodeContents(span); var w = r.getBoundingClientRect().width; if (w <= avail) break; fs = fs * (avail / w) * 0.985; word.style.fontSize = fs + 'px'; }
+  }
+  fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); window.addEventListener('resize', fit);
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.group'));
+  tiles.forEach(function (t, i) {
+    var no = t.querySelector('.no'), r = document.createElement('span'); r.className = 'r';
+    no.parentNode.insertBefore(r, no);
+    if (t.dataset.use) { var u = document.createElement('span'); u.className = 'use'; u.title = 'Runs inside ' + t.dataset.use; u.textContent = 'in use'; r.appendChild(u); }
+    r.appendChild(no); no.textContent = String(i + 1).padStart(3, '0');
+  });
+  groups.forEach(function (g) { var n = g.querySelector('.band-h .num'); if (n) n.textContent = '(' + g.querySelectorAll('.tile').length + ')'; });
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  fetch('data/repos.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.repos) return;
+    tiles.forEach(function (t) {
+      var m = (t.innerHTML.match(/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)/) || [])[1];
+      var rec = m && d.repos[m]; if (!rec) return;
+      var r = t.querySelector('.meta .r');
+      if (rec.pushed_at) { var u = document.createElement('span'); u.className = 'upd'; u.title = 'Last commit ' + rec.pushed_at;
+        var dt = rec.pushed_at.split('-'); u.textContent = MONTHS[+dt[1] - 1] + ' ' + dt[0]; r.insertBefore(u, r.firstChild); }
+      if (rec.stars >= 10) { var st = document.createElement('span'); st.className = 'stars'; st.title = rec.stars + ' stars on GitHub';
+        st.textContent = (rec.stars >= 1000 ? (rec.stars / 1000).toFixed(1) + 'k' : rec.stars) + ' \u2605'; r.insertBefore(st, r.firstChild); }
+    });
+  }).catch(function () {});
+  var by = function (s) { return tiles.filter(function (t) { return t.dataset.s === s; }).length; };
+  document.getElementById('nProj').textContent = tiles.length;
+  document.getElementById('nLive').textContent = tiles.filter(function (t) { return t.dataset.live === '1'; }).length;
+  document.getElementById('nActive').textContent = by('active');
+  document.getElementById('nStable').textContent = by('stable');
+  var s = '', q = '', qEl = document.getElementById('q'), count = document.getElementById('count'), empty = document.getElementById('empty');
+  function apply() {
+    var shown = 0;
+    groups.forEach(function (g) {
+      var any = false;
+      g.querySelectorAll('.tile').forEach(function (t) {
+        var ok = (!s || t.dataset.s === s) && (!q || t.textContent.toLowerCase().indexOf(q) >= 0);
+        t.classList.toggle('hide', !ok); if (ok) { any = true; shown++; }
+      });
+      g.classList.toggle('hide', !any);
+    });
+    count.textContent = shown === tiles.length ? tiles.length + ' repositories' : shown + ' of ' + tiles.length;
+    empty.hidden = shown !== 0;
+  }
+  document.querySelector('.bar .st').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    document.querySelectorAll('.bar .st button').forEach(function (c) { c.classList.toggle('on', c === b); });
+    s = b.dataset.s; apply();
+  });
+  qEl.addEventListener('input', function () { q = qEl.value.trim().toLowerCase(); apply(); });
+  apply();
+})();
+</script>
 </body>
 </html>

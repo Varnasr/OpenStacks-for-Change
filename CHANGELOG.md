@@ -6,21 +6,17 @@
 > history below is retained as a record up to August 2026; the commit log is the
 > authoritative history from here on.
 
-## 2026-12 — Winter maintenance pass
+## 2026-12 — Winter review
 
-- Updated the renamed repository: H-VSAINC is now
-  [Hyderabad Electoral Analysis](https://github.com/Varnasr/Hyderabad-Electoral-Analysis),
-  with a description reflecting what the project became (ward-level census,
-  slum, and night-lights data behind the electoral record).
-- Added automatic dark mode to the landing and support pages
-  (`prefers-color-scheme`; no JavaScript, no toggle to maintain).
-- Cropped the stale tagline off the banner — it still described the site as
-  "a modular knowledge toolchain," the ecosystem framing retired in August.
-- Restyled `support.html` to match the site; the QR code stays on white so it
-  scans in dark mode.
-- Ran the link check: all four live sites resolve; `on-web.link/varna` (the
-  "Web" identity link) did not resolve from the build environment and needs a
-  manual look.
+- Ran the December review from MAINTENANCE.md: all four live sites resolve
+  (openstacks.dev, impactmojo.in, janvayu.in, whatcounts.in), as do the
+  Research Rundown Substack and the InsightStack Zenodo DOI. Review date
+  updated; CITATION.cff bumped to 2026.2.0.
+- Cropped the retired tagline off `banner/openstacks_banner.png`. The page no
+  longer displays the banner, but it is still the social-preview image
+  (`og:image`), so shared links were still captioned "a modular knowledge
+  toolchain for building public interest infrastructures" — the ecosystem
+  framing retired in August.
 
 ## 2026-08 — Repositioned as an index
 

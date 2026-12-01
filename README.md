@@ -41,21 +41,27 @@ If you are looking for the polished, reader-facing version of this work, start w
 
 | Project | What it is |
 |---|---|
-| **[PolicyDhara](https://github.com/Varnasr/PolicyDhara)** | Auto-updating tracker of Indian government policy across development sectors. A complement to Impact Mojo. |
-| **[How India Lives](https://github.com/Varnasr/how-india-lives)** | 205 state-level choropleth maps and 10 visual stories on India's diversity across demography, health, gender, economy, education, and environment. |
-| **[Some Perspective](https://github.com/Varnasr/someperspective)** | Unfunded empirical study of India's political economy, 2004–2026. Three constructed indices, full dataset, replication code, and a working paper. |
-| **[Hyderabad Electoral Analysis](https://github.com/Varnasr/Hyderabad-Electoral-Analysis)** | Held for a generation, poor for a generation — AIMIM's five old-city seats, 1999–2023, against ward-level census, slum, and night-lights data, with a formal causal test. Live at [varnasr.github.io/Hyderabad-Electoral-Analysis](https://varnasr.github.io/Hyderabad-Electoral-Analysis/). Formerly H-VSAINC. |
-| **[Bihar Parichay](https://github.com/Varnasr/BiharParichay-Project)** | Interactive bilingual resource on Bihar — society, economy, caste, migration, climate, culture. Single offline-capable HTML file. |
+| **[PolicyDhara](https://policydhara.impactmojo.in)** | [Source](https://github.com/Varnasr/PolicyDhara) · Auto-updating tracker of Indian government policy across development sectors. A complement to Impact Mojo. |
+| **[How India Lives](https://howindialives.impactmojo.in)** | 259 state-level choropleth maps and 10 visual stories on India's diversity across demography, health, gender, economy, education, and environment, with an interactive map of 106 indicators. [Source](https://github.com/Varnasr/how-india-lives). |
+| **[Some Perspective](https://someperspective.info)** | Unfunded empirical study of India's political economy, 2004–2026. Three constructed indices, full dataset, replication code, and a working paper. |
+| **[Hyderabad Electoral Analysis](https://varnasr.github.io/Hyderabad-Electoral-Analysis/)** | Five old-city seats, one winner since 1999 — and still the poorest part of Hyderabad. Ward-level census analysis showing the gap is in work and income, not services or slums. [Source](https://github.com/Varnasr/Hyderabad-Electoral-Analysis). |
+| **[Bihar Parichay](https://bihar-parichayproject.netlify.app)** | [Source](https://github.com/Varnasr/BiharParichay-Project) · Interactive bilingual resource on Bihar — society, economy, caste, migration, climate, culture. Single offline-capable HTML file. |
+| **[Off the Roll](https://offtheroll.in)** | [Source](https://github.com/Varnasr/INDIA-DATA) · Who was struck off India's electoral rolls in the 2025-26 Special Intensive Revision: across India, in Bihar, in five Old City constituencies of Hyderabad, and in Tamil Nadu, Karnataka, West Bengal and Kerala. |
+| **[SDG Progress Tracker](https://sdgtracker.impactmojo.in)** | [Source](https://github.com/Varnasr/sdg-progress-tracker) · India's progress on all 17 UN Sustainable Development Goals — scores, trends, radar charts, and category breakdowns. |
+| **[India Development Indicators](https://devindicators.impactmojo.in)** | [Source](https://github.com/Varnasr/india-development-indicators) · Interactive dashboard across economic, health, education, infrastructure, and environmental indicators, pulling live from the World Bank Open Data API. |
+| **[Climate TRACE India](https://climatetrace.impactmojo.in)** | [Source](https://github.com/Varnasr/climate-trace-india) · Satellite-verified, facility-level greenhouse-gas emissions for India — power, manufacturing, transport, fossil fuels, agriculture, and waste, including the top-emitting coal and steel plants. |
+| **[Industry Conglomerates Tracker](https://industrygroups.impactmojo.in)** | [Source](https://github.com/Varnasr/industry-conglomerates-database) · Open geographic database of 386 major Adani and Ambani infrastructure projects, 1998–2026 — searchable and filterable, with government-support classification. |
+| **[WhoGaveTheOrder.in](https://www.whogavetheorder.in/)** | Citizen-led accountability archive asking who authorised the use of state power against citizens. A six-state evidence grammar, a page for each incident, an evidence library, a calendar of court hearings and committee sittings, letters asking offices to preserve their records, and a log of what has been asked of public offices. [Source](https://github.com/Varnasr/whogavetheorder). |
 
 ### Teaching and practice
 
 | Project | What it is |
 |---|---|
-| **[Dev Case Studies](https://github.com/Varnasr/dev-case-studies)** | 200 real development case studies from 117 countries — searchable, filterable, fully cited. |
-| **[Development Discourses](https://github.com/Varnasr/development-discourses)** | Curated open-access library of 500+ papers, books, and grey literature for South Asian practitioners. |
-| **[DevData Practice](https://github.com/Varnasr/devdata-practice)** | Realistic practice datasets — 10 generators, 350k+ rows. |
-| **[DevEconomics Toolkit](https://github.com/Varnasr/deveconomics-toolkit)** | 11 interactive Shiny apps for impact evaluation, poverty analysis, and program design. |
-| **[The Real Middle](https://github.com/Varnasr/The-Real-Middle)** | Interactive game revealing where you actually stand in India's income distribution. |
+| **[Dev Case Studies](https://varnasr.github.io/dev-case-studies/)** | [Source](https://github.com/Varnasr/dev-case-studies) · 208 real development case studies from 117 countries — searchable, filterable, fully cited. |
+| **[Development Discourses](https://devdiscourses.impactmojo.in/)** | Curated library of 687 research papers, books, and grey literature for practitioners in South Asia, open access first. [Source](https://github.com/Varnasr/development-discourses). |
+| **[DevData Practice](https://github.com/Varnasr/devdata-practice)** | Realistic practice datasets — 36 generators, 840,000+ rows. |
+| **[DevEconomics Toolkit](https://github.com/Varnasr/deveconomics-toolkit)** | 11 interactive Shiny apps, six in Python and five in R, for impact evaluation, poverty analysis, and program design. |
+| **[ImpactLex](https://www.impactmojo.in/impactlex/)** | Development-sector glossary and companion to Impact Mojo — 494 terms, with 5 case studies, 10 worked formulae, and cross-references to where each term is taught. Offline-capable PWA. |
 
 ### Research toolkits — the OpenStacks
 
@@ -63,11 +69,10 @@ Reusable scripts, notebooks, and templates for people doing MEL and applied rese
 
 | Stack | What it is | Languages |
 |---|---|---|
-| **[InsightStack](https://github.com/Varnasr/InsightStack)** | The largest of the set. MEL calculators, visual frameworks, research documentation templates, and a full econometrics module (DiD, PSM, IV/2SLS, RDD, sensitivity analysis). | Stata, Python, R, Observable |
-| **[FieldStack](https://github.com/Varnasr/FieldStack)** | Applied fieldwork lifecycle — survey design, sample size, sampling weights, complex survey analysis, cost-effectiveness, qualitative coding, batch Quarto reporting. | R, Quarto, Stata |
-| **[EquityStack](https://github.com/Varnasr/EquityStack)** | Development data workflows across health, gender, education, and climate equity. Impact evaluation module and a logged data-cleaning pipeline. | Python, Jupyter |
-| **[PolicyStack](https://github.com/Varnasr/PolicyStack)** | South Asia policy tracker — 15 flagship schemes, 4 years of budget data, performance indicators. Superseded for new work by [PolicyDhara](https://github.com/Varnasr/PolicyDhara). | Python, CSV |
-| **[SignalStack](https://github.com/Varnasr/SignalStack)** | Companion archive for the [Research Rundown](https://researchrundown.substack.com) newsletter — issues, featured tools, method spotlights. | Markdown |
+| **[InsightStack](https://varnasr.github.io/InsightStack/)** ([source](https://github.com/Varnasr/InsightStack)) | The largest of the set. MEL calculators that run in the browser, loaders that open DHS and PLFS microdata as the files actually arrive, a tested econometrics module, data validation and labelling from one dictionary, annotated research briefs, and templates for logframes, indicators and MEL frameworks. | Stata, Python, R, SPSS |
+| **[FieldStack](https://varnasr.github.io/FieldStack/)** ([source](https://github.com/Varnasr/FieldStack)) | Field operations while a survey is being collected: high-frequency checks, enumerator monitoring, back checks, GPS checks, an ODK reader, and the evening report that runs them. Then the analysis after: sample size, weights, design-based estimates. | R |
+| **[EquityStack](https://varnasr.github.io/EquityStack/)** ([source](https://github.com/Varnasr/EquityStack)) | Equity from a development economics perspective. Who is carrying the bad outcome and how steeply: the Gini and Theil family, the concentration index with its corrections, within/between decomposition, Blinder-Oaxaca, benefit incidence, and design-based standard errors for clustered surveys. | Python |
+| **[SignalStack](https://varnasr.github.io/SignalStack/)** ([source](https://github.com/Varnasr/SignalStack)) | Companion archive for the [Research Rundown](https://varna.substack.com) newsletter: every post in full, its recurring sections (praxis, glossary, researchers, reading) compiled into reference pages, and four tested scripts implementing its methods notes. Beside the stacks rather than one of them. | Markdown, Python |
 
 InsightStack has a DOI: [10.5281/zenodo.15245182](https://doi.org/10.5281/zenodo.15245182).
 
@@ -75,29 +80,30 @@ InsightStack has a DOI: [10.5281/zenodo.15245182](https://doi.org/10.5281/zenodo
 
 | Project | What it is |
 |---|---|
-| **[The Measurement Trap](https://github.com/Varnasr/the-measurement-trap)** | Companion site for *The Measurement Trap: India's Quest for Social Progress Through Eight Decades* (Routledge, forthcoming). Live at [whatcounts.in](https://whatcounts.in/). |
-| **[The Very Last Superhero](https://github.com/Varnasr/theverylastsuperhero)** | Illustrated speculative fiction set in a climate-collapsed India. |
+| **[The Measurement Trap](https://github.com/Varnasr/the-measurement-trap)** | Companion site for *The Measurement Trap: India's Quest for Social Progress Through Eight Decades* (Routledge, March 2027; ISBN 9781041436744). Live at [whatcounts.in](https://whatcounts.in/). |
+| **[The Very Last Superhero](https://postheroic.world)** | Illustrated speculative fiction set in a climate-collapsed India. |
 
 ### Utilities
 
 | Project | What it is |
 |---|---|
-| **[CandidateDossier](https://github.com/Varnasr/CandidateDossier)** | CSV → LaTeX → PDF generator for uniform, privacy-masked candidate dossiers. |
-| **[Experiments](https://github.com/Varnasr/Experiments)** | Prototypes, proofs-of-concept, and sandbox work. Expect rough edges. |
+| **[CandidateDossier](https://github.com/Varnasr/CandidateDossier)** | CSV → PDF generator for uniform candidate dossiers with phone numbers and emails masked. It runs in the browser, and the PDF comes from the browser's print dialogue. [Live](https://varnasr.github.io/CandidateDossier/). |
+| **[Experiments](https://idealogworks.foo/)** | The sandbox, at idealogworks.foo. Small browser tools are built and indexed there and are not listed here; anything that lasts moves to a repository of its own and appears above. |
 | **[.github](https://github.com/Varnasr/.github)** | Shared community health files — contributing guide, code of conduct, issue templates — inherited by every repo above. |
 
 ---
 
 ## Retired
 
-These are archived and read-only. The code stays public and browsable; nothing has been deleted. They were built as a database → API → dashboard pipeline for an ecosystem that the toolkits above never actually needed.
+These are archived and read-only. The code stays public and browsable; nothing has been deleted. Three were built as a database, API and dashboard pipeline for an ecosystem that the toolkits above never needed. PolicyStack was replaced by PolicyDhara.
 
 | Repo | Was |
 |---|---|
 | **[RootStack](https://github.com/Varnasr/RootStack)** | SQLite/PostgreSQL schemas and seed data for the shared data layer |
 | **[BridgeStack](https://github.com/Varnasr/BridgeStack)** | FastAPI backend serving RootStack to frontends |
 | **[ViewStack](https://github.com/Varnasr/ViewStack)** | React dashboard for exploring the data |
-| **[ImpactLex](https://github.com/Varnasr/ImpactLex)** | Earlier lexicon project |
+| **[PolicyStack](https://github.com/Varnasr/PolicyStack)** | South Asia policy tracker: 15 flagship schemes and four years of budget data as static CSVs. Replaced by [PolicyDhara](https://github.com/Varnasr/PolicyDhara), which updates itself |
+**Not retired — graduated.** [ImpactLex](https://www.impactmojo.in/impactlex/) moved into Impact Mojo rather than winding down, and is listed under Teaching and practice above. Its [old repository](https://github.com/Varnasr/ImpactLex) is archived for citation continuity only; the living version is at [impactmojo.in/impactlex](https://www.impactmojo.in/impactlex/).
 
 Four further stacks — ClimateStack, EduStack, SocialStack, InfraStack — were on a published roadmap and were never started. That roadmap has been withdrawn rather than left standing as a promise. The needs behind them are better served by [How India Lives](https://github.com/Varnasr/how-india-lives), [PolicyDhara](https://github.com/Varnasr/PolicyDhara), and [JanVayu](https://www.janvayu.in).
 
@@ -138,7 +144,7 @@ If you use this work, please cite it. Machine-readable metadata is in [CITATION.
 
 **Dr. Varna Sri Raman** — Development economist and social researcher with 20+ years of experience across public health, education, gender equity, and climate resilience in India and South Asia. Has led programme design, MEL strategies, and research with Oxfam, UNICEF, Gates Foundation, PLAN India, and BBC Media Action.
 
-[GitHub](https://github.com/Varnasr) · [Twitter](https://x.com/varna) · [Web](https://on-web.link/varna)
+[GitHub](https://github.com/Varnasr) · [Twitter](https://x.com/varna) · [Web](https://idealog.works)
 
 ## Support
 
