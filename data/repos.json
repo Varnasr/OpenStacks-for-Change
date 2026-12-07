@@ -1,11 +1,11 @@
 {
- "fetched": "2026-11-30",
+ "fetched": "2026-12-07",
  "repos": {
   "Varnasr/BiharParichay-Project": {
    "archived": false,
    "language": "HTML",
-   "open_issues": 0,
-   "pushed_at": "2026-11-26",
+   "open_issues": 1,
+   "pushed_at": "2026-12-02",
    "stars": 1
   },
   "Varnasr/CandidateDossier": {
@@ -19,56 +19,56 @@
    "archived": false,
    "language": "Python",
    "open_issues": 2,
-   "pushed_at": "2026-11-08",
+   "pushed_at": "2026-12-02",
    "stars": 1
   },
   "Varnasr/Experiments": {
    "archived": false,
    "language": "HTML",
    "open_issues": 2,
-   "pushed_at": "2026-11-30",
+   "pushed_at": "2026-12-02",
    "stars": 0
   },
   "Varnasr/FieldStack": {
    "archived": false,
    "language": "R",
    "open_issues": 0,
-   "pushed_at": "2026-11-08",
+   "pushed_at": "2026-12-02",
    "stars": 1
   },
   "Varnasr/Hyderabad-Electoral-Analysis": {
    "archived": false,
    "language": "HTML",
    "open_issues": 0,
-   "pushed_at": "2026-11-08",
+   "pushed_at": "2026-12-02",
    "stars": 1
   },
   "Varnasr/INDIA-DATA": {
    "archived": false,
    "language": "HTML",
    "open_issues": 1,
-   "pushed_at": "2026-11-30",
+   "pushed_at": "2026-12-07",
    "stars": 1
   },
   "Varnasr/InsightStack": {
    "archived": false,
    "language": "Python",
    "open_issues": 0,
-   "pushed_at": "2026-11-08",
+   "pushed_at": "2026-12-02",
    "stars": 1
   },
   "Varnasr/PolicyDhara": {
    "archived": false,
    "language": "Astro",
-   "open_issues": 10,
-   "pushed_at": "2026-11-30",
+   "open_issues": 9,
+   "pushed_at": "2026-12-07",
    "stars": 1
   },
   "Varnasr/SignalStack": {
    "archived": false,
    "language": "Python",
    "open_issues": 3,
-   "pushed_at": "2026-11-08",
+   "pushed_at": "2026-12-03",
    "stars": 1
   },
   "Varnasr/climate-trace-india": {
@@ -82,49 +82,49 @@
    "archived": false,
    "language": "JavaScript",
    "open_issues": 0,
-   "pushed_at": "2026-11-26",
+   "pushed_at": "2026-12-01",
    "stars": 2
   },
   "Varnasr/devdata-practice": {
    "archived": false,
    "language": "Python",
    "open_issues": 1,
-   "pushed_at": "2026-11-02",
+   "pushed_at": "2026-12-01",
    "stars": 1
   },
   "Varnasr/deveconomics-toolkit": {
    "archived": false,
    "language": "R",
-   "open_issues": 0,
-   "pushed_at": "2026-11-26",
+   "open_issues": 2,
+   "pushed_at": "2026-12-01",
    "stars": 1
   },
   "Varnasr/development-discourses": {
    "archived": false,
    "language": "HTML",
    "open_issues": 0,
-   "pushed_at": "2026-11-26",
+   "pushed_at": "2026-12-02",
    "stars": 1
   },
   "Varnasr/how-india-lives": {
    "archived": false,
    "language": "HTML",
    "open_issues": 0,
-   "pushed_at": "2026-11-21",
+   "pushed_at": "2026-12-02",
    "stars": 0
   },
   "Varnasr/india-development-indicators": {
    "archived": false,
    "language": "HTML",
    "open_issues": 0,
-   "pushed_at": "2026-11-02",
+   "pushed_at": "2026-12-02",
    "stars": 0
   },
   "Varnasr/industry-conglomerates-database": {
    "archived": false,
    "language": "HTML",
    "open_issues": 0,
-   "pushed_at": "2026-11-02",
+   "pushed_at": "2026-12-02",
    "stars": 0
   },
   "Varnasr/sdg-progress-tracker": {
@@ -138,28 +138,28 @@
    "archived": false,
    "language": "HTML",
    "open_issues": 0,
-   "pushed_at": "2026-11-08",
+   "pushed_at": "2026-12-01",
    "stars": 1
   },
   "Varnasr/the-measurement-trap": {
    "archived": false,
    "language": "HTML",
    "open_issues": 0,
-   "pushed_at": "2026-11-20",
+   "pushed_at": "2026-12-01",
    "stars": 0
   },
   "Varnasr/theverylastsuperhero": {
    "archived": false,
    "language": "Astro",
    "open_issues": 0,
-   "pushed_at": "2026-11-26",
+   "pushed_at": "2026-12-01",
    "stars": 1
   },
   "Varnasr/whogavetheorder": {
    "archived": false,
    "language": "JavaScript",
    "open_issues": 2,
-   "pushed_at": "2026-11-30",
+   "pushed_at": "2026-12-07",
    "stars": 1
   }
  }
