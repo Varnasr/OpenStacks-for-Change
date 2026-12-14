@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-07",
+ "fetched": "2026-12-14",
  "repos": {
   "Varnasr/BiharParichay-Project": {
    "archived": false,
@@ -47,7 +47,7 @@
    "archived": false,
    "language": "HTML",
    "open_issues": 1,
-   "pushed_at": "2026-12-07",
+   "pushed_at": "2026-12-14",
    "stars": 1
   },
   "Varnasr/InsightStack": {
@@ -61,7 +61,7 @@
    "archived": false,
    "language": "Astro",
    "open_issues": 9,
-   "pushed_at": "2026-12-07",
+   "pushed_at": "2026-12-14",
    "stars": 1
   },
   "Varnasr/SignalStack": {
@@ -153,13 +153,13 @@
    "language": "Astro",
    "open_issues": 0,
    "pushed_at": "2026-12-01",
-   "stars": 1
+   "stars": 2
   },
   "Varnasr/whogavetheorder": {
    "archived": false,
    "language": "JavaScript",
    "open_issues": 2,
-   "pushed_at": "2026-12-07",
+   "pushed_at": "2026-12-14",
    "stars": 1
   }
  }
