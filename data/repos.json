@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-14",
+ "fetched": "2026-12-21",
  "repos": {
   "Varnasr/BiharParichay-Project": {
    "archived": false,
@@ -46,8 +46,8 @@
   "Varnasr/INDIA-DATA": {
    "archived": false,
    "language": "HTML",
-   "open_issues": 1,
-   "pushed_at": "2026-12-14",
+   "open_issues": 2,
+   "pushed_at": "2026-12-21",
    "stars": 1
   },
   "Varnasr/InsightStack": {
@@ -61,7 +61,7 @@
    "archived": false,
    "language": "Astro",
    "open_issues": 9,
-   "pushed_at": "2026-12-14",
+   "pushed_at": "2026-12-21",
    "stars": 1
   },
   "Varnasr/SignalStack": {
@@ -145,7 +145,7 @@
    "archived": false,
    "language": "HTML",
    "open_issues": 0,
-   "pushed_at": "2026-12-01",
+   "pushed_at": "2026-12-21",
    "stars": 0
   },
   "Varnasr/theverylastsuperhero": {
@@ -159,7 +159,7 @@
    "archived": false,
    "language": "JavaScript",
    "open_issues": 2,
-   "pushed_at": "2026-12-14",
+   "pushed_at": "2026-12-21",
    "stars": 1
   }
  }
