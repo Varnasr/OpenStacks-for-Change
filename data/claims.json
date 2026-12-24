@@ -12,6 +12,10 @@
     [
      "docs/STACK_GUIDE.md",
      "259 state-level choropleth maps"
+    ],
+    [
+     "2026.html",
+     "<b>259</b><span>choropleth maps in How India Lives</span>"
     ]
    ]
   },
@@ -45,7 +49,13 @@
    "page": "386 major Adani and Ambani infrastructure projects",
    "readme": "386 major Adani and Ambani infrastructure projects",
    "source": "Varnasr/industry-conglomerates-database adani_database.csv: 386 rows, Year 1998 to 2026",
-   "checked": "2026-11-21"
+   "checked": "2026-11-21",
+   "also": [
+    [
+     "2026.html",
+     "<b>386</b><span>projects in the conglomerates tracker</span>"
+    ]
+   ]
   },
   {
    "tile": "Dev Case Studies",
@@ -58,6 +68,10 @@
     [
      "docs/STACK_GUIDE.md",
      "208 cases"
+    ],
+    [
+     "2026.html",
+     "<b>208</b><span>case studies in Dev Case Studies</span>"
     ]
    ]
   },
@@ -86,6 +100,10 @@
     [
      "docs/STACK_GUIDE.md",
      "687 curated sources"
+    ],
+    [
+     "2026.html",
+     "<b>687</b><span>items in Development Discourses</span>"
     ]
    ]
   },
@@ -131,7 +149,13 @@
    "page": "494 terms",
    "readme": "494 terms",
    "source": "ImpactMojo/ImpactMojo impactlex/data/seed-snapshot.json: counts.terms 494",
-   "checked": "2026-11-21"
+   "checked": "2026-11-21",
+   "also": [
+    [
+     "2026.html",
+     "<b>494</b><span>terms in ImpactLex</span>"
+    ]
+   ]
   },
   {
    "tile": "ImpactLex",

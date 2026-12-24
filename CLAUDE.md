@@ -100,11 +100,26 @@ repository's data, change `data/claims.json` first, then the text.
 Left for the owner, and not changed: whether to add tiles for public
 repositories that have none (WomenOnRecord, Chromalie) or for JanVayu and
 Impact Mojo; PolicyStack, which is listed as retired and archived and is not
-archived on GitHub; the label count (four on the page, three in `README.md`
-and `MAINTENANCE.md`); `MAINTENANCE.md` saying a Stable repository has no CI
-beyond a link check while all four stacks run tests; `CITATION.cff`; and the
-fact that Netlify publishes the repository root, so `/CLAUDE.md` and
-`/scripts/check.py` answer 200.
+archived on GitHub; the commented ORCID placeholder in `CITATION.cff` (fill it
+or delete the line); and the fact that Netlify publishes the repository root,
+so `/scripts/check.py`, `/docs/` and `/data/` answer 200 (`_redirects` closes
+`/CLAUDE.md` only). The label count and the MAINTENANCE.md claim that Stable
+repositories run no CI were corrected in December 2026: the documents now
+carry the page's four labels, and the policy says a Stable repository keeps
+the test suite it has.
+
+## The year page
+
+`2026.html` is the year in review: what joined the index, the year month by
+month, what was retired, and the counts as checked. It is indexable, sits in
+the sitemap as `/2026`, and carries its own canonical. Its three headline
+figures carry `data-count` attributes, and `scripts/check.py` compares them
+with the index (tile count, tiles marked `data-live`, headings in the retired
+block), so the page cannot drift from the index silently. The five counts it
+repeats from other repositories are pinned as `also` rows in
+`data/claims.json`. The viewport check now covers every HTML page, not only
+the index. Each of these checks was fault-injected against a real failure
+before being trusted.
 
 ## Robots and sitemap
 

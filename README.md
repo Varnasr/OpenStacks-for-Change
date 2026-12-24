@@ -111,12 +111,13 @@ Four further stacks — ClimateStack, EduStack, SocialStack, InfraStack — were
 
 ## Status vocabulary
 
-Every repo listed here uses one of three labels, and they mean specific things:
+Every repo listed here uses one of four labels, and they mean specific things:
 
 | Label | Meaning |
 |---|---|
 | **Active** | Under current development. Issues and pull requests get responses. |
 | **Stable** | Usable and correct, not under development. Bug reports are welcome; new features are unlikely. |
+| **Prototype** | Unfinished and shared as it is. Prototypes stay in the [Experiments](https://github.com/Varnasr/Experiments) sandbox and are not listed on the index until they get a repository of their own or are dropped. |
 | **Retired** | Archived, read-only. Kept public for reference and citation. |
 
 The full policy — what gets updated, how often, and what to expect if you open an issue — is in [MAINTENANCE.md](MAINTENANCE.md).
