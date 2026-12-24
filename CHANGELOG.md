@@ -8,6 +8,10 @@
 
 ## 2026-12 — Winter review
 
+- Added tiles for four long-standing projects that had none: WomenOnRecord,
+  Chromalie, JanVayu and Impact Mojo, with their stats rows seeded from the
+  repositories' public pages and commit feeds. The index now carries 28
+  repositories, and the year page's figures moved with it.
 - Published [2026 in review](https://openstacks.dev/2026): what joined the
   index, the year month by month, what was retired and the counts as checked.
   Its three headline figures are compared with the index by `scripts/check.py`,

@@ -52,11 +52,14 @@ If you are looking for the polished, reader-facing version of this work, start w
 | **[Climate TRACE India](https://climatetrace.impactmojo.in)** | [Source](https://github.com/Varnasr/climate-trace-india) · Satellite-verified, facility-level greenhouse-gas emissions for India — power, manufacturing, transport, fossil fuels, agriculture, and waste, including the top-emitting coal and steel plants. |
 | **[Industry Conglomerates Tracker](https://industrygroups.impactmojo.in)** | [Source](https://github.com/Varnasr/industry-conglomerates-database) · Open geographic database of 386 major Adani and Ambani infrastructure projects, 1998–2026 — searchable and filterable, with government-support classification. |
 | **[WhoGaveTheOrder.in](https://www.whogavetheorder.in/)** | Citizen-led accountability archive asking who authorised the use of state power against citizens. A six-state evidence grammar, a page for each incident, an evidence library, a calendar of court hearings and committee sittings, letters asking offices to preserve their records, and a log of what has been asked of public offices. [Source](https://github.com/Varnasr/whogavetheorder). |
+| **[WomenOnRecord](https://www.womenonrecord.net)** | [Source](https://github.com/Varnasr/WomenOnRecord) · Crimes against women in India, as police and courts recorded them, 2014 to 2024: NCRB's Crime in India figures for every state, police and court outcomes, the law behind each crime, and the dataset as CSV and Excel. |
+| **[JanVayu](https://www.janvayu.in)** | [Source](https://github.com/JanVayu/JanVayu) · जनवायु, a citizen-led national archive of India's air quality crisis: live city readings, annual air data down to villages and wards, field testimonies, and open data in five languages. |
 
 ### Teaching and practice
 
 | Project | What it is |
 |---|---|
+| **[Impact Mojo](https://www.impactmojo.in)** | [Source](https://github.com/ImpactMojo/ImpactMojo) · Free, open-source development education for South Asia: courses, interactive labs, a game library and research tools. The platform that the repositories marked in use run inside. |
 | **[Dev Case Studies](https://varnasr.github.io/dev-case-studies/)** | [Source](https://github.com/Varnasr/dev-case-studies) · 208 real development case studies from 117 countries — searchable, filterable, fully cited. |
 | **[Development Discourses](https://devdiscourses.impactmojo.in/)** | Curated library of 687 research papers, books, and grey literature for practitioners in South Asia, open access first. [Source](https://github.com/Varnasr/development-discourses). |
 | **[DevData Practice](https://github.com/Varnasr/devdata-practice)** | Realistic practice datasets — 36 generators, 840,000+ rows. |
@@ -88,6 +91,7 @@ InsightStack has a DOI: [10.5281/zenodo.15245182](https://doi.org/10.5281/zenodo
 | Project | What it is |
 |---|---|
 | **[CandidateDossier](https://github.com/Varnasr/CandidateDossier)** | CSV → PDF generator for uniform candidate dossiers with phone numbers and emails masked. It runs in the browser, and the PDF comes from the browser's print dialogue. [Live](https://varnasr.github.io/CandidateDossier/). |
+| **[Chromalie](https://chromalie.page)** | [Source](https://github.com/Varnasr/Chromalie) · A free colouring studio from StoryWell Books: printable colouring pages in themed collections, built as buildless HTML with ES modules, with work saved in the browser. |
 | **[Experiments](https://idealogworks.foo/)** | The sandbox, at idealogworks.foo. Small browser tools are built and indexed there and are not listed here; anything that lasts moves to a repository of its own and appears above. |
 | **[.github](https://github.com/Varnasr/.github)** | Shared community health files — contributing guide, code of conduct, issue templates — inherited by every repo above. |
 
