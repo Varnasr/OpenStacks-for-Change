@@ -1,6 +1,20 @@
 {
  "fetched": "2026-12-21",
  "repos": {
+  "ImpactMojo/ImpactMojo": {
+   "archived": false,
+   "language": null,
+   "open_issues": 3,
+   "pushed_at": "2026-12-24",
+   "stars": 3
+  },
+  "JanVayu/JanVayu": {
+   "archived": false,
+   "language": null,
+   "open_issues": 2,
+   "pushed_at": "2026-12-24",
+   "stars": 1
+  },
   "Varnasr/BiharParichay-Project": {
    "archived": false,
    "language": "HTML",
@@ -14,6 +28,13 @@
    "open_issues": 0,
    "pushed_at": "2026-11-08",
    "stars": 1
+  },
+  "Varnasr/Chromalie": {
+   "archived": false,
+   "language": null,
+   "open_issues": 0,
+   "pushed_at": "2026-12-01",
+   "stars": 0
   },
   "Varnasr/EquityStack": {
    "archived": false,
@@ -69,6 +90,13 @@
    "language": "Python",
    "open_issues": 3,
    "pushed_at": "2026-12-03",
+   "stars": 1
+  },
+  "Varnasr/WomenOnRecord": {
+   "archived": false,
+   "language": null,
+   "open_issues": 0,
+   "pushed_at": "2026-12-24",
    "stars": 1
   },
   "Varnasr/climate-trace-india": {

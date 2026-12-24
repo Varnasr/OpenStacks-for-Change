@@ -13,7 +13,8 @@ Every repository carries exactly one status. It belongs in the GitHub repo descr
 | Label | Commitment | What it means in practice |
 |---|---|---|
 | **Active** | Real | Under current development. Issues and PRs get a response within days. CI runs and is expected to pass. Dependencies are kept current. |
-| **Stable** | Bounded | Works and is correct, but is not being developed. Bug reports welcome; feature requests likely declined. No CI beyond a link check. Dependencies are pinned and left alone. |
+| **Stable** | Bounded | Works and is correct, but is not being developed. Bug reports welcome; feature requests likely declined. The CI it already has keeps running; nothing new is added beyond a link check. Dependencies are pinned and left alone. |
+| **Prototype** | None yet | Unfinished and shared as it is. Prototypes stay in the Experiments sandbox and are not listed on the index until they get a repository of their own or are dropped. |
 | **Retired** | None | Archived on GitHub, read-only. Kept public so links, citations, and forks keep working. Never deleted. |
 
 There is no "early stage," no "coming soon," and no "planned." Those labels described intentions rather than states, and they aged badly — a repo marked early-stage in 2025 was still marked early-stage in 2026.
@@ -30,7 +31,7 @@ The costliest thing here was never the research code — Stata and R scripts do 
 The newer projects — How India Lives, Dev Case Studies, PolicyDhara — each live in a single repo with their own site and no shared dependencies. They have needed far less maintenance than the eight-stack family and reach readers more directly. When in doubt, build the standalone thing.
 
 **4. CI must earn its place.**
-A Stable repo needs at most a periodic link check. It does not need a changelog generator, a test matrix, or a lint job. Every workflow is something that can break and demand attention on a Tuesday evening. Delete the ones that aren't catching real problems.
+A Stable repo keeps the test suite it already has and adds at most a periodic link check. It does not need a changelog generator or a lint job. Every workflow is something that can break and demand attention on a Tuesday evening. Delete the ones that aren't catching real problems.
 
 **5. Community health files live in one place.**
 [`Varnasr/.github`](https://github.com/Varnasr/.github) supplies CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, and issue templates to every repo automatically. Do not copy them into individual repos — that turns one edit into nine, and leaves broken relative links behind when files are removed.

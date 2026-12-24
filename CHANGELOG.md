@@ -8,6 +8,19 @@
 
 ## 2026-12 — Winter review
 
+- Added tiles for four long-standing projects that had none: WomenOnRecord,
+  Chromalie, JanVayu and Impact Mojo, with their stats rows seeded from the
+  repositories' public pages and commit feeds. The index now carries 28
+  repositories, and the year page's figures moved with it.
+- Published [2026 in review](https://openstacks.dev/2026): what joined the
+  index, the year month by month, what was retired and the counts as checked.
+  Its three headline figures are compared with the index by `scripts/check.py`,
+  and the counts it repeats are pinned in `data/claims.json`.
+- Added the Prototype label to README.md and MAINTENANCE.md; the page had
+  carried four labels while the documents described three. Corrected the
+  policy's claim that Stable repositories have no CI: the four stacks run
+  test suites, which they keep.
+- Merged ImgBot's optimization of the cropped banner (542 KB to 457 KB).
 - Ran the December review from MAINTENANCE.md: all four live sites resolve
   (openstacks.dev, impactmojo.in, janvayu.in, whatcounts.in), as do the
   Research Rundown Substack and the InsightStack Zenodo DOI. Review date

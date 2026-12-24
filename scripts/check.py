@@ -125,10 +125,27 @@ def main():
                   any(c.get('tile') == name and str(c.get('value')) == n for c in claims),
                   'no entry in data/claims.json for %r on this tile' % n)
 
-    for page in ('index.html',):
+    for page in sorted(f for f in os.listdir(ROOT) if f.endswith('.html')):
         check('%s sets a viewport' % page,
               re.search(r'<meta[^>]*name=["\']?viewport', read(page), re.I) is not None,
               'a phone lays the page out at desktop width and zooms out')
+
+    # The year page repeats three figures that this repository itself defines:
+    # how many tiles the index has, how many are marked live, and how many
+    # repositories sit in the retired block. Each is marked data-count on the
+    # page and compared with the index here, so the two cannot drift apart.
+    review = '2026.html'
+    if os.path.isfile(os.path.join(ROOT, review)):
+        rv = read(review)
+        stated = dict(re.findall(r'data-count="([a-z]+)">(\d+)</b>', rv))
+        live = sum(1 for t in tiles if 'data-live="1"' in t)
+        retired = index.split('<div class="ret">', 1)[-1].split('<div class="notice">', 1)[0].count('<h3>')
+        check('the retired block was found', 0 < retired < len(tiles),
+              'counted %d retired headings, so this check sees nothing' % retired)
+        for key, want in (('tiles', len(tiles)), ('live', live), ('retired', retired)):
+            check('%s states %s as the index has it' % (review, key),
+                  stated.get(key) == str(want),
+                  'the page says %r and the index has %d; change the page' % (stated.get(key), want))
 
     # Search engines. robots.txt names the sitemap, the sitemap lists exactly the
     # pages that can be indexed (a noindex page stays out), every listed address
