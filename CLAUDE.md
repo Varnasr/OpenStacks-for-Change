@@ -126,6 +126,18 @@ repeats from other repositories are pinned as `also` rows in
 the index. Each of these checks was fault-injected against a real failure
 before being trusted.
 
+## Site-only tiles and the year link
+
+Four tiles open a site and no repository: ImpactLex, House of the People,
+Democracy by Design and Act Now India. A tile gets a `github.com/` address only
+when its repository is public, because `repo_stats.py` fails on one it cannot
+read. The page therefore says "projects", not "repositories".
+
+The top-bar "2026 in review" link carries `data-until="2027-01-31"` and removes
+itself after that date; the footer link stays. The counts in
+`data/claims.json` were re-read from the source repositories on 25 December
+2026 by shallow-cloning the public ones.
+
 ## Robots and sitemap
 
 `robots.txt` and `sitemap.xml` are kept by hand at the root. The sitemap lists only pages that can be indexed, in the address the live site answers 200 for (`/` for the home page, no `.html` for the others), so `support.html`, which is `noindex`, stays out. A new indexable page needs a sitemap entry and its own `<link rel="canonical">`; `scripts/check.py` fails on a missing entry, an address with no file, or a missing canonical.
