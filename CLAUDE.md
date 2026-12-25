@@ -126,6 +126,30 @@ repeats from other repositories are pinned as `also` rows in
 the index. Each of these checks was fault-injected against a real failure
 before being trusted.
 
+## Site-only tiles and the year link
+
+Four tiles open a site and no repository: ImpactLex, House of the People,
+Democracy by Design and South Asia Research Workbooks. A tile gets a `github.com/` address only
+when its repository is public, because `repo_stats.py` fails on one it cannot
+read. The page therefore says "projects", not "repositories".
+
+The top-bar "2026 in review" link carries `data-until="2027-01-31"` and removes
+itself after that date; the footer link stays. The counts in
+`data/claims.json` were re-read from the source repositories on 25 December
+2026 by shallow-cloning the public ones.
+
+## What gets listed, and when it goes live
+
+Paid client work is never listed, whatever another site of the owner's lists.
+Ask before adding a project whose standing (client, commercial, private) is not
+known. Tiles sit in five categories: Data and research, Public record, Teaching
+and practice, Research toolkits, and Writing, culture and tools.
+
+openstacks.dev publishes once a day at 20:00 IST. GitHub Pages is still on and
+builds at every merge to main, so a merge is public at once at
+varnasr.github.io/OpenStacks-for-Change. Do not merge anything the owner has
+asked to hold.
+
 ## Robots and sitemap
 
 `robots.txt` and `sitemap.xml` are kept by hand at the root. The sitemap lists only pages that can be indexed, in the address the live site answers 200 for (`/` for the home page, no `.html` for the others), so `support.html`, which is `noindex`, stays out. A new indexable page needs a sitemap entry and its own `<link rel="canonical">`; `scripts/check.py` fails on a missing entry, an address with no file, or a missing canonical.
