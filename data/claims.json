@@ -3,19 +3,19 @@
  "claims": [
   {
    "tile": "How India Lives",
-   "value": "259",
-   "page": "259 state-level choropleth maps",
-   "readme": "259 state-level choropleth maps",
-   "source": "Varnasr/how-india-lives data/maps.json: 259 entries; README.md says 259",
-   "checked": "2026-11-21",
+   "value": "258",
+   "page": "258 state-level choropleth maps",
+   "readme": "258 state-level choropleth maps",
+   "source": "Varnasr/how-india-lives data/maps.json: 258 entries; README.md says 258",
+   "checked": "2026-12-25",
    "also": [
     [
      "docs/STACK_GUIDE.md",
-     "259 state-level choropleth maps"
+     "258 state-level choropleth maps"
     ],
     [
      "2026.html",
-     "<b>259</b><span>choropleth maps in How India Lives</span>"
+     "<b>258</b><span>choropleth maps in How India Lives</span>"
     ]
    ]
   },
@@ -25,15 +25,15 @@
    "page": "10 visual stories",
    "readme": "10 visual stories",
    "source": "Varnasr/how-india-lives README.md: 10 curated visual stories",
-   "checked": "2026-11-21"
+   "checked": "2026-12-25"
   },
   {
    "tile": "How India Lives",
-   "value": "106",
-   "page": "106 indicators",
-   "readme": "106 indicators",
-   "source": "Varnasr/how-india-lives data/interactive-data.json: 106 entries under indicators",
-   "checked": "2026-11-21"
+   "value": "112",
+   "page": "112 indicators",
+   "readme": "112 indicators",
+   "source": "Varnasr/how-india-lives data/interactive-data.json: 112 entries under indicators",
+   "checked": "2026-12-25"
   },
   {
    "tile": "SDG Progress Tracker",
@@ -45,15 +45,15 @@
   },
   {
    "tile": "Industry Conglomerates Tracker",
-   "value": "386",
-   "page": "386 major Adani and Ambani infrastructure projects",
-   "readme": "386 major Adani and Ambani infrastructure projects",
-   "source": "Varnasr/industry-conglomerates-database adani_database.csv: 386 rows, Year 1998 to 2026",
-   "checked": "2026-11-21",
+   "value": "387",
+   "page": "387 major Adani and Ambani infrastructure projects",
+   "readme": "387 major Adani and Ambani infrastructure projects",
+   "source": "Varnasr/industry-conglomerates-database adani_database.csv: 387 rows, Year 1998 to 2026",
+   "checked": "2026-12-25",
    "also": [
     [
      "2026.html",
-     "<b>386</b><span>projects in the conglomerates tracker</span>"
+     "<b>387</b><span>projects in the conglomerates tracker</span>"
     ]
    ]
   },
@@ -63,7 +63,7 @@
    "page": "208 real development case studies",
    "readme": "208 real development case studies",
    "source": "Varnasr/dev-case-studies data/stats.json: totals.studies 208",
-   "checked": "2026-11-21",
+   "checked": "2026-12-25",
    "also": [
     [
      "docs/STACK_GUIDE.md",
@@ -81,7 +81,7 @@
    "page": "117 countries",
    "readme": "117 countries",
    "source": "Varnasr/dev-case-studies data/stats.json: totals.countries 117",
-   "checked": "2026-11-21",
+   "checked": "2026-12-25",
    "also": [
     [
      "docs/STACK_GUIDE.md",
@@ -91,19 +91,19 @@
   },
   {
    "tile": "Development Discourses",
-   "value": "687",
-   "page": "687 research papers",
-   "readme": "687 research papers",
-   "source": "Varnasr/development-discourses data/stats.json: total 687",
-   "checked": "2026-11-21",
+   "value": "762",
+   "page": "762 research papers",
+   "readme": "762 research papers",
+   "source": "Varnasr/development-discourses data/stats.json: total 762",
+   "checked": "2026-12-25",
    "also": [
     [
      "docs/STACK_GUIDE.md",
-     "687 curated sources"
+     "762 curated sources"
     ],
     [
      "2026.html",
-     "<b>687</b><span>items in Development Discourses</span>"
+     "<b>762</b><span>items in Development Discourses</span>"
     ]
    ]
   },
@@ -113,7 +113,7 @@
    "page": "36 generators",
    "readme": "36 generators",
    "source": "Varnasr/devdata-practice generate.py: 36 entries in GENERATORS; README.md says 36",
-   "checked": "2026-11-21",
+   "checked": "2026-12-25",
    "also": [
     [
      "docs/STACK_GUIDE.md",
@@ -127,7 +127,7 @@
    "page": "840,000+ rows",
    "readme": "840,000+ rows",
    "source": "Varnasr/devdata-practice README.md: 840,000+ rows",
-   "checked": "2026-11-21",
+   "checked": "2026-12-25",
    "also": [
     [
      "docs/STACK_GUIDE.md",
@@ -141,7 +141,7 @@
    "page": "11 interactive Shiny apps",
    "readme": "11 interactive Shiny apps",
    "source": "Varnasr/deveconomics-toolkit: 6 directories under python-shiny/ and 5 under r-shiny/",
-   "checked": "2026-11-21"
+   "checked": "2026-12-25"
   },
   {
    "tile": "ImpactLex",
@@ -149,7 +149,7 @@
    "page": "494 terms",
    "readme": "494 terms",
    "source": "ImpactMojo/ImpactMojo impactlex/data/seed-snapshot.json: counts.terms 494",
-   "checked": "2026-11-21",
+   "checked": "2026-12-25",
    "also": [
     [
      "2026.html",
@@ -163,7 +163,7 @@
    "page": "5 case studies",
    "readme": "5 case studies",
    "source": "ImpactMojo/ImpactMojo impactlex/data/seed-snapshot.json: counts.caseStudies 5",
-   "checked": "2026-11-21"
+   "checked": "2026-12-25"
   },
   {
    "tile": "ImpactLex",
@@ -171,15 +171,15 @@
    "page": "10 worked formulae",
    "readme": "10 worked formulae",
    "source": "ImpactMojo/ImpactMojo impactlex/data/seed-snapshot.json: counts.formulae 10",
-   "checked": "2026-11-21"
+   "checked": "2026-12-25"
   },
   {
    "tile": "EquityStack",
-   "value": "101",
-   "page": "101 tests",
+   "value": "118",
+   "page": "118 tests",
    "readme": null,
-   "source": "Varnasr/EquityStack README.md and CLAUDE.md: pytest tests/ runs 101 tests",
-   "checked": "2026-11-21"
+   "source": "Varnasr/EquityStack README.md and CLAUDE.md: pytest tests/ runs 118 tests",
+   "checked": "2026-12-25"
   }
  ]
 }
