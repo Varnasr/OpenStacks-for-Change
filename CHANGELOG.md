@@ -8,15 +8,6 @@
 
 ## 2026-12 — Winter review
 
-- New photo (from idealog.works), 247 KB down to 35 KB.
-- Added House of the People (delimit.in), Democracy by Design, Act Now India
-  and Many Beginnings. The index now says "projects", since some tiles have no
-  public repository.
-- Re-read every count from its source: How India Lives 258 maps and 112
-  indicators, Development Discourses 762, conglomerates tracker 387,
-  EquityStack 118 tests.
-- The "2026 in review" link now shows on phones, where it had been hidden,
-  and leaves the top bar after 31 January 2027.
 - Added tiles for four long-standing projects that had none: WomenOnRecord,
   Chromalie, JanVayu and Impact Mojo, with their stats rows seeded from the
   repositories' public pages and commit feeds. The index now carries 28
